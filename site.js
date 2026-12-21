@@ -75,6 +75,7 @@
       var badge = li.querySelector('span[style*="uppercase"]');
       li.dataset.type = badge ? badge.textContent.trim().toLowerCase() : '';
       li.dataset.text = norm(li.textContent);
+      li.dataset.disp = li.style.display || '';
     });
     var count = function (t) { return items.filter(function (li) { return !t || li.dataset.type === t; }).length; };
     var tools = doc.createElement('div'); tools.className = 'pub-tools';
@@ -94,7 +95,7 @@
       var q = norm(input.value).trim(), shown = 0, lastYear = null;
       items.forEach(function (li) {
         var ok = (!type || li.dataset.type === type) && (!q || li.dataset.text.indexOf(q) !== -1);
-        li.style.display = ok ? '' : 'none';
+        li.style.display = ok ? li.dataset.disp : 'none';
         if (ok) {
           shown++;
           li.firstElementChild.textContent = li.dataset.year !== lastYear ? li.dataset.year : '';
