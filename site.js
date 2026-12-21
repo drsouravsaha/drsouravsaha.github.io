@@ -94,7 +94,7 @@
       var q = norm(input.value).trim(), shown = 0, lastYear = null;
       items.forEach(function (li) {
         var ok = (!type || li.dataset.type === type) && (!q || li.dataset.text.indexOf(q) !== -1);
-        li.hidden = !ok;
+        li.style.display = ok ? '' : 'none';
         if (ok) {
           shown++;
           li.firstElementChild.textContent = li.dataset.year !== lastYear ? li.dataset.year : '';
