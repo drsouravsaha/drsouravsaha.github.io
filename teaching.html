@@ -6,7 +6,7 @@
 <title>Teaching | Dr Sourav Saha, Aston University</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script src="site.js?v=33f0863775" defer></script>
+<script src="site.js?v=72a9d04c31" defer></script>
 <meta name="description" content="Teaching by Dr Sourav Saha at Aston University: secure networks, cyber resilient systems and database systems, with hands-on security labs.">
 <meta name="author" content="Dr Sourav Saha">
 <meta name="keywords" content="Dr Sourav Saha, Sourav Saha, Dr Sourav Saha Oxford, Dr Sourav Saha Bristol, Dr Sourav Saha Aston, Dr Sourav Saha Aston University, Dr Sourav Saha cyber security, Dr Sourav Saha Lancaster, Dr Sourav Saha KTH, Dr Sourav Saha IIIT Hyderabad, Dr Sourav Saha SCULI, Sourav Saha cyber security Birmingham, Dr Sourav Saha UK, Dr Sourav Saha Birmingham, Dr Sourav Saha London, Sourav Saha UK, Sourav Saha Birmingham, डॉ. सौरभ साहा, डॉ. सौरभ साहा यूके, डॉ. सौरभ साहा बर्मिंघम, डॉ. सौरभ साहा लंदन, डॉ. सौरभ साहा ऑक्सफ़ोर्ड, डॉ. सौरभ साहा एस्टन यूनिवर्सिटी, डॉ. सौरभ साहा साइबर सुरक्षा, ড. সৌরভ সাহা, ড. সৌরভ সাহা ইউকে, ড. সৌরভ সাহা বার্মিংহাম, ড. সৌরভ সাহা লন্ডন, ড. সৌরভ সাহা অক্সফোর্ড, ড. সৌরভ সাহা অ্যাস্টন ইউনিভার্সিটি, ড. সৌরভ সাহা সাইবার নিরাপত্তা, サウラヴ・サハ博士, サウラヴ・サハ 英国, サウラヴ・サハ バーミンガム">
@@ -205,6 +205,11 @@ html{scroll-padding-top:88px}
   footer nav a,[aria-label="Profiles"] a{min-height:44px}
 }
 
+/* steps3:start */
+@media (min-width:561px){.steps3{flex-wrap:nowrap !important}.steps3>div{flex:1 1 0 !important;min-width:0 !important}}
+@media (max-width:560px){.steps3>div{flex:1 1 100% !important}}
+/* steps3:end */
+
 /* herofx:start */
 .hero-fx{position:relative;isolation:isolate;overflow:hidden;overflow:clip}
 .hero-fx::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -332,7 +337,7 @@ html{scroll-padding-top:88px}
 <span style="color: #FF8A80; font-weight: 600">ATTACK DETECTED</span>: a RST claiming to be from 10.0.2.6
   killed the connection.
   RST seq = 2020 ;  receiver expected 2020
-<span style="color: #DA8FDC">  → seq matches exactly: this reset was crafted.</span>
+<span style="color: #DA8FDC">  → seq matches exactly: this reset was crafted.</span>
 
 <span style="color: #6FD0C8">✓ PASS</span>  detector found the forged reset
 <span style="color: #8A8F98">$ </span><span style="display: inline-block; width: 9px; height: 17px; background: #6FD0C8; vertical-align: -3px"></span></pre>
@@ -407,7 +412,7 @@ html{scroll-padding-top:88px}
 <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #0B5F63">The teaching loop</p>
 <h2 id="loop" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; line-height: 1.2; font-weight: 600">Every topic in three steps</h2>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div class="steps3" style="display: flex; flex-wrap: wrap; gap: 16px">
 <div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDDBD3; border-top: 4px solid #B5121B">
 <div style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 10px; background: #B5121B; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h5.5v5.5"></path><path d="M20 4l-9 9"></path><path d="M10 6H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"></path></svg></span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #B5121B">STEP 1</span></div>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">Attack</h3>
@@ -477,7 +482,7 @@ html{scroll-padding-top:88px}
 </div>
 <a href="supervision.html" style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 8px; padding: 28px; border-radius: 12px; background: #E3EEEC; color: #16181D; text-decoration: none">
 <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: #0B5F63">Research group</span>
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600">PhD, postdoctoral and summer opportunities →</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600">PhD, postdoctoral and summer opportunities →</span>
 <span style="font-size: 15px; color: #2C3038">Current PhD supervision and how to join my group.</span>
 </a>
 </div>
@@ -570,7 +575,11 @@ html{scroll-padding-top:88px}
 .cf-waves i:nth-child(2){animation-delay:2.5s;border-color:rgba(218,143,220,.4)}
 .cf-waves i:nth-child(3){animation-delay:5s}
 @keyframes cfwave{0%{transform:scale(.25);opacity:0}12%{opacity:.75}100%{transform:scale(4.2);opacity:0}}
-@media (max-width:1200px) and (min-width:761px){.cf-map{opacity:.28}}
+@media (max-width:1200px) and (min-width:761px){.cf-map{opacity:.28}.cf-label{display:none}}
+@media (max-width:1200px) and (min-width:901px){.cf-waves{left:calc(50% + 24px);top:300px}.cf-map{opacity:.16;width:134.7px;height:189px;left:-85.1px;top:-145.3px}.cf-waves i{left:-70px;top:-70px;width:140px;height:140px}}
+@media (max-width:900px) and (min-width:761px){.cf-waves{left:auto;right:110px;top:150px}}
+@media (max-width:1200px){[style*="font-size: 11px"]{font-size:12px !important}}
+@media (pointer:coarse){nav[aria-label="Profile in other languages"] a{padding:11px 4px;margin:-11px 0}.nav-links a{min-width:32px;text-align:center}}
 @media (max-width:760px){.cf-waves{left:auto;right:64px;top:112px}.cf-waves i{left:-60px;top:-60px;width:120px;height:120px}.cf-map{width:106.9px;height:150px;left:-67.5px;top:-115.3px;opacity:.42}.cf-label{display:none}}
 @media (prefers-reduced-motion:reduce){.cf-waves i{animation:none;opacity:.25;transform:scale(1.6)}.cf-waves i:nth-child(2){transform:scale(2.6);opacity:.15}.cf-waves i:nth-child(3){display:none}}
 /* contactfx:end */

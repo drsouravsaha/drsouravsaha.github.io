@@ -30,6 +30,28 @@
     bn: { top: 'উপরে যান', copy: 'ইমেল কপি করুন', copied: 'কপি হয়েছে ✓' },
     ja: { top: 'ページの先頭へ', copy: 'メールアドレスをコピー', copied: 'コピーしました ✓' }
   }[LANG] || { top: 'Back to top', copy: 'Copy email', copied: 'Copied ✓' };
+  /* 0. Touch screens: give small standalone links a 44px tap area without changing how they look */
+  function tapAreas() {
+    if (!window.matchMedia || !matchMedia('(pointer: coarse)').matches) return;
+    Array.prototype.forEach.call(doc.querySelectorAll('a[href], button'), function (el) {
+      if (el.dataset.tap) return;
+      var cs = getComputedStyle(el);
+      if (cs.display === 'inline' && el.closest('p, li, dd, td')) return;
+      if (cs.display === 'none' || cs.position === 'absolute' || cs.position === 'fixed') return;
+      var bg = cs.backgroundColor, bordered = parseFloat(cs.borderTopWidth) > 0 || parseFloat(cs.borderBottomWidth) > 0;
+      if ((bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') || bordered) return;
+      var h = el.getBoundingClientRect().height;
+      if (!h || h >= 40) return;
+      var d = Math.ceil((44 - h) / 2);
+      el.style.paddingTop = (parseFloat(cs.paddingTop) + d) + 'px';
+      el.style.paddingBottom = (parseFloat(cs.paddingBottom) + d) + 'px';
+      el.style.marginTop = (parseFloat(cs.marginTop) - d) + 'px';
+      el.style.marginBottom = (parseFloat(cs.marginBottom) - d) + 'px';
+      el.dataset.tap = '1';
+    });
+  }
+  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(tapAreas); else window.addEventListener('load', tapAreas);
+
   /* 1. Menu: close after choosing a page, or with the Escape key */
   var toggle = doc.querySelector('.nav-toggle');
   if (toggle) {
