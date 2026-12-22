@@ -851,6 +851,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #saha-research #ssr-case-estimate .research-label, #saha-research #ssr-case-future .research-label {color:#942d24;}
 #saha-research #ssr-case-protect .research-label {color:#79257D;}
 #saha-research .privacy-takeaway {margin:3px 0 16px;}
+#saha-research #ssr-case-access .research-label {color:#9C3027;}
+#saha-research .steps button[aria-controls="ssr-case-access"][aria-pressed="true"] {color:#9C3027;border-color:#CF9F98;}
+#saha-research .steps.timed button[aria-controls="ssr-case-access"][aria-pressed="true"]::after {background:#9C3027;}
 #saha-research .a2a-figure details+details {margin-top:0;border-top:none;}
 #saha-research #example .steps button:nth-child(5) {flex-grow:1.3;}
 #saha-research #example .steps button:nth-child(6) {flex-grow:1.1;}
@@ -1294,9 +1297,9 @@ html{scroll-padding-top:88px}
           <p>Agents A and B each sign a fresh challenge from the other organisation. Both check the <span class="scheme-name">digital</span> signatures against trusted keys. A’s signed request includes B’s challenge, the task number and the action “View”.</p>
         </div>
         <div class="explanation" id="ssr-case-imposter">
-          <p class="research-label">02 &nbsp;·&nbsp; Impersonation</p>
+          <p class="research-label">02 &nbsp;·&nbsp; Agent impersonation</p>
           <h3>Agent C claims to be Agent A</h3>
-          <p>If B trusted the sender’s name, C could see the task status. C copies A’s name but cannot provide A’s <span class="scheme-name">digital</span> signature for this new request. B rejects it and shares nothing.</p>
+          <p>If B trusted the sender’s name, C could see the task status. This is an agent impersonation attack. C copies A’s name but cannot provide A’s <span class="scheme-name">digital</span> signature for this new request. B rejects it and shares nothing.</p>
         </div>
         <div class="explanation" id="ssr-case-replay">
           <p class="research-label">03 &nbsp;·&nbsp; Replay attack</p>
@@ -1309,9 +1312,9 @@ html{scroll-padding-top:88px}
           <p>C tries to turn a status check into a cancellation. A’s <span class="scheme-name">digital</span> signature covers the original action and task number. The signature does not match the altered message, so B leaves task 42 unchanged.</p>
         </div>
         <div class="explanation" id="ssr-case-access">
-          <p class="research-label">05 &nbsp;·&nbsp; Access control</p>
+          <p class="research-label">05 &nbsp;·&nbsp; Privilege escalation</p>
           <h3>What if C takes control of A?</h3>
-          <p>C now sends a validly signed cancellation through A. B recognises A, then checks its permissions. A can view task 42. Only the task owner can cancel it, so B refuses.</p>
+          <p>C now sends a validly signed cancellation through A, trying to gain a permission A does not have. B recognises A, then checks its access rules. A can view task 42. Only the task owner can cancel it, so B refuses.</p>
         </div>
         <div class="explanation" id="ssr-case-safe">
           <p class="research-label">06 &nbsp;·&nbsp; Authorised response</p>
@@ -1326,7 +1329,7 @@ html{scroll-padding-top:88px}
         <button type="button" aria-controls="ssr-case-imposter" aria-pressed="false"><span>2</span> Impersonation</button>
         <button type="button" aria-controls="ssr-case-replay" aria-pressed="false"><span>3</span> Replay</button>
         <button type="button" aria-controls="ssr-case-tamper" aria-pressed="false"><span>4</span> Tampering</button>
-        <button type="button" aria-controls="ssr-case-access" aria-pressed="false"><span>5</span> Access</button>
+        <button type="button" aria-controls="ssr-case-access" aria-pressed="false"><span>5</span> Escalation</button>
         <button type="button" aria-controls="ssr-case-safe" aria-pressed="false"><span>6</span> Reply</button>
       </div>
       <label class="auto-option">
@@ -1336,7 +1339,7 @@ html{scroll-padding-top:88px}
       <span class="visually-hidden step-status" role="status" aria-atomic="true"></span>
     </div>
     <figcaption><div class="comparison">
-      <p class="classical"><strong>Classical · Ed25519</strong> helps B verify A’s request today. A sufficiently powerful future quantum computer could allow C to forge a classical signature and pose as A.</p>
+      <p class="classical"><strong>Classical · Ed25519</strong> helps B verify A’s request today. A sufficiently powerful future quantum computer running <strong>Shor’s algorithm</strong> could recover A’s private key from its public key. C could then forge A’s signatures and pose as A, a quantum-enabled signature forgery.</p>
       <p class="quantum"><strong>Post-quantum · ML-DSA</strong> is a signature standard designed to resist that future threat. Both organisations must support it to authenticate each other this way.</p>
     </div>
     <p class="conclusion"><strong>In both settings,</strong> B needs a fresh challenge to detect replays and an access rule to stop unauthorised actions. Even a genuine signature cannot grant extra permissions.</p></figcaption>
@@ -1644,9 +1647,9 @@ html{scroll-padding-top:88px}
           <p>Agent A is planning a meeting across two organisations. Agent B can count available colleagues from its own calendars. Could sharing just the number reveal someone’s plans?</p>
         </div>
         <div class="explanation" id="ssr-case-compare">
-          <p class="research-label">02 &nbsp;·&nbsp; Inference from exact counts</p>
+          <p class="research-label">02 &nbsp;·&nbsp; Inference attack</p>
           <h3>Two counts reveal one person’s answer</h3>
-          <p>Imagine B reports 26 people free in the full group and 25 in the same group without Sam. By subtracting the two answers, A can tell that Sam is free.</p>
+          <p>Imagine B reports 26 people free in the full group and 25 in the same group without Sam. By subtracting the two answers, A can tell that Sam is free. This differencing attack is a simple form of inference attack.</p>
         </div>
         <div class="explanation" id="ssr-case-noise">
           <p class="research-label">03 &nbsp;·&nbsp; Differential privacy</p>
@@ -1659,9 +1662,9 @@ html{scroll-padding-top:88px}
           <p>Agent B sends the estimate, <strong>about 24</strong>, to Agent A over an encrypted channel. Agent C saves a copy of the encrypted exchange. C cannot read it today but plans to decrypt it later.</p>
         </div>
         <div class="explanation" id="ssr-case-future">
-          <p class="research-label">05 &nbsp;·&nbsp; Future quantum threat</p>
+          <p class="research-label">05 &nbsp;·&nbsp; Quantum attack on key exchange</p>
           <h3>What could Agent C learn later?</h3>
-          <p>If the channel used a vulnerable classical key exchange, a sufficiently powerful future quantum computer might let C read the recorded reply. C would see <strong>about 24</strong>. B never sent the exact count or Sam’s calendar.</p>
+          <p>If the channel used a vulnerable classical key exchange such as ECDH, a sufficiently powerful future quantum computer running <strong>Shor’s algorithm</strong> might let C recover the key and read the recorded reply. C would see <strong>about 24</strong>. B never sent the exact count or Sam’s calendar.</p>
         </div>
         <div class="explanation" id="ssr-case-protect">
           <p class="research-label">06 &nbsp;·&nbsp; Post-quantum protection</p>
@@ -1673,10 +1676,10 @@ html{scroll-padding-top:88px}
     <div class="a2a-controls" hidden>
       <div role="group" aria-label="Differential privacy steps" class="steps">
         <button type="button" aria-controls="ssr-case-ask" aria-pressed="true"><span>1</span> Request</button>
-        <button type="button" aria-controls="ssr-case-compare" aria-pressed="false"><span>2</span> Risk</button>
+        <button type="button" aria-controls="ssr-case-compare" aria-pressed="false"><span>2</span> Inference</button>
         <button type="button" aria-controls="ssr-case-noise" aria-pressed="false"><span>3</span> Noise</button>
         <button type="button" aria-controls="ssr-case-estimate" aria-pressed="false"><span>4</span> Record</button>
-        <button type="button" aria-controls="ssr-case-future" aria-pressed="false"><span>5</span> Quantum risk</button>
+        <button type="button" aria-controls="ssr-case-future" aria-pressed="false"><span>5</span> Quantum attack</button>
         <button type="button" aria-controls="ssr-case-protect" aria-pressed="false"><span>6</span> Protection</button>
       </div>
       <label class="auto-option">
@@ -1685,10 +1688,10 @@ html{scroll-padding-top:88px}
       </label>
       <span class="visually-hidden step-status" role="status" aria-atomic="true"></span>
     </div>
-    <figcaption><p class="privacy-takeaway"><strong>Differential privacy</strong> limits what the estimate reveals about Sam, even if someone reads it later. <strong>Post-quantum key establishment</strong> helps keep the estimate confidential while the agents share it.</p>
+    <figcaption><p class="privacy-takeaway"><strong>Differential privacy</strong> limits what inference attacks can learn about Sam from the estimate, even if someone reads it later. <strong>Post-quantum key establishment</strong> helps keep the estimate confidential, even against a future quantum attack on a recording made today.</p>
     <details>
       <summary>Why does adding noise protect Sam?</summary>
-      <p>Adding or removing one person can change this count by at most one. In this illustration, B samples integer noise from a discrete Laplace distribution calibrated to that sensitivity and a privacy budget of ε = 0.5 for one release. The noise can be positive, negative or zero. Each fresh release consumes part of B’s privacy budget, limiting what repeated queries reveal.</p>
+      <p>Adding or removing one person can change this count by at most one. In this illustration, B samples integer noise from a discrete Laplace distribution calibrated to that sensitivity and a privacy budget of ε = 0.5 for one release. The noise can be positive, negative or zero. Each fresh release spends more of B’s overall privacy budget (two releases at ε = 0.5 use ε = 1), which limits averaging attacks that repeat the same question.</p>
       <p>For any possible result, its probability with Sam included is at most e<sup>0.5</sup> (about 1.65) times its probability without Sam, and vice versa. This limits how much the result can reveal about Sam. The two exact counts above illustrate the risk. B never sends them in the private exchange.</p>
       <a href="https://csrc.nist.gov/pubs/sp/800/226/final">Evaluating differential privacy · NIST SP 800-226 ↗</a>
     </details>
