@@ -205,6 +205,16 @@ html{scroll-padding-top:88px}
   footer nav a,[aria-label="Profiles"] a{min-height:44px}
 }
 /* responsive:end */
+/* projfx:start */
+.proj-fx{position:relative;overflow:hidden;isolation:isolate}
+.proj-fx>*{position:relative;z-index:1}
+.proj-fx::before{content:"";position:absolute;inset:0;z-index:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cpath fill='%23ffffff' fill-opacity='0.07' d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-8l12.99-7.5H28v2.31h-.01L17 42.15V49h-2z'/%3E%3C/svg%3E");background-size:28px 49px;pointer-events:none;animation:projdrift 30s linear infinite}
+.proj-fx::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-35%;width:30%;z-index:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),rgba(166,38,170,.18),transparent);transform:skewX(-18deg);pointer-events:none;animation:projsweep 5s ease-in-out infinite}
+@keyframes projsweep{0%{left:-35%}60%,100%{left:120%}}
+@keyframes projdrift{to{background-position:280px 0}}
+@media (prefers-reduced-motion:reduce){.proj-fx::before,.proj-fx::after{animation:none}.proj-fx::after{display:none}}
+@media (min-width:600px) and (max-width:1000px){.proj-tiles{flex:1 1 100% !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important}}
+/* projfx:end */
 </style>
 </head>
 <body>
@@ -311,7 +321,7 @@ html{scroll-padding-top:88px}
 </section>
 
 <section aria-labelledby="proj" style="max-width: 1320px; margin: 0 auto; padding: 0 32px 48px">
-<div class="proj-card" style="display: flex; flex-wrap: wrap; gap: 28px 48px; align-items: center; padding: 36px 40px; border-radius: 16px; background: #0B5F63; color: #FFFFFF">
+<div class="proj-card proj-fx" style="display: flex; flex-wrap: wrap; gap: 28px 48px; align-items: center; padding: 36px 40px; border-radius: 16px; background: #0B5F63; color: #FFFFFF">
 <div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
 <span style="display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; background: #FFFFFF; color: #0B5F63; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #2BB673"></span>Current project</span>
@@ -319,8 +329,9 @@ html{scroll-padding-top:88px}
 </div>
 <h2 id="proj" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 34px; line-height: 1.15; font-weight: 600; color: #FFFFFF">AICYROS: AI-Driven Cyber Risk Operational Shield</h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E3EEEC; max-width: 640px">An international consortium validating AI-driven tools that detect and respond to cyber risk in real operational settings. I contribute as Co-Investigator.</p>
+<div class="proj-figs" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; margin-top: 6px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.18)"><span style="white-space: nowrap"><strong style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; color: #FFFFFF">€14M</strong> <span style="font-size: 15px; color: #CFE3E1">total value</span></span><span style="white-space: nowrap"><strong style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; color: #FFFFFF">28</strong> <span style="font-size: 15px; color: #CFE3E1">partners</span></span><span style="white-space: nowrap"><strong style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; color: #FFFFFF">10</strong> <span style="font-size: 15px; color: #CFE3E1">countries</span></span></div>
 </div>
-<div style="flex: 0 1 400px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div class="proj-tiles" style="flex: 0 1 400px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
 <div style="display: flex; flex-direction: column; gap: 4px; padding: 14px 18px; border-radius: 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16)"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #A9DCD7">Role</span><span style="font-weight: 600; font-size: 16px; color: #FFFFFF">Co-Investigator</span></div>
 <div style="display: flex; flex-direction: column; gap: 4px; padding: 14px 18px; border-radius: 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16)"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #A9DCD7">Funder</span><span style="font-weight: 600; font-size: 16px; color: #FFFFFF">Horizon Europe</span></div>
 <div style="display: flex; flex-direction: column; gap: 4px; padding: 14px 18px; border-radius: 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16)"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #A9DCD7">Start</span><span style="font-weight: 600; font-size: 16px; color: #FFFFFF">October 2026</span></div>
