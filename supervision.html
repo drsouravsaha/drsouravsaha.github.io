@@ -6,7 +6,7 @@
 <title>PhD and Postdoc Opportunities | Dr Sourav Saha, Aston University</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script src="site.js?v=84db233b6a" defer></script>
+<script src="site.js?v=d20111492e" defer></script>
 <meta name="description" content="PhD, postdoctoral and summer research opportunities in cyber security with Dr Sourav Saha at Aston University, Birmingham, UK, with funding routes and how to apply.">
 <meta name="author" content="Dr Sourav Saha">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -167,6 +167,25 @@ html{scroll-padding-top:88px}
   /* comfortable tap targets */
   footer nav a,[aria-label="Profiles"] a{min-height:44px}
 }
+
+/* netband:start */
+.net-band{position:relative;overflow:hidden}
+.net-teal{background:linear-gradient(125deg,#06292C 0%,#0A4A4E 45%,#0B5F63 100%)!important;color:#FFFFFF!important}
+.net-band>canvas.net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.85}
+.net-band>.net-glow{position:absolute;right:-90px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(166,38,170,.40),transparent 68%);pointer-events:none}
+.net-band>*:not(canvas):not(.net-glow){position:relative;z-index:1}
+.net-dot{position:relative;display:inline-block;width:8px;height:8px;border-radius:50%;background:#A626AA;margin-right:8px;vertical-align:1px}
+.net-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:#A626AA;animation:netping 1.8s ease-out infinite}
+@keyframes netping{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.6);opacity:0}}
+.join-net{border-left:0!important;border-radius:14px!important;padding:22px 26px!important;box-shadow:0 12px 32px rgba(6,41,44,.28)}
+.join-net .jn-pill{background:#FFFFFF!important;color:#0B5F63!important;border-radius:999px!important;font-weight:600}
+.join-net .jn-go{background:#FFFFFF;color:#0B5F63!important;padding:10px 16px;border-radius:9px;white-space:nowrap}
+.join-net .jn-text strong{color:#FFFFFF}
+.sup-hero{border-bottom:1px solid #DDDBD3}
+.sup-hero .cta-row a:first-child{background:#FFFFFF!important;color:#0B5F63!important}
+.sup-hero .cta-row a:last-child{border-color:rgba(255,255,255,.75)!important;color:#FFFFFF!important}
+@media (prefers-reduced-motion:reduce){.net-dot::after{animation:none}}
+/* netband:end */
 /* responsive:end */
 </style>
 </head>
@@ -267,13 +286,16 @@ html{scroll-padding-top:88px}
 </nav>
 </header>
 <main>
-<section style="max-width: 1320px; margin: 0 auto; padding: 72px 32px 48px; display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #0B5F63">PhD, postdoctoral and summer opportunities</p>
+<section class="net-band net-teal sup-hero">
+<canvas class="net" data-gx=".8" data-gy=".5" data-gr=".4" data-gmax="190" data-ga=".95" data-mx="30" data-my="80" data-mr="100" data-ma=".35" aria-hidden="true"></canvas><span class="net-glow" aria-hidden="true"></span>
+<div style="max-width: 1320px; margin: 0 auto; padding: 72px 32px 56px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #9FE0D6">PhD, postdoctoral and summer opportunities</p>
 <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 52px; line-height: 1.1; letter-spacing: -0.02em; max-width: 880px">Join my research group at Aston University</h1>
-<p style="margin: 0; font-size: 19px; color: #2C3038; max-width: 780px">I am building a supportive and ambitious research group working on the security of next-generation networks and autonomous AI systems. I welcome enquiries from prospective PhD and postdoctoral researchers from all backgrounds.</p>
+<p style="margin: 0; font-size: 19px; color: #D4E8E5; max-width: 780px">I am building a supportive and ambitious research group working on the security of next-generation networks and autonomous AI systems. I welcome enquiries from prospective PhD and postdoctoral researchers from all backgrounds.</p>
 <div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
 <a href="mailto:s.saha1@aston.ac.uk?subject=PhD%20enquiry" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; background: #0B5F63; color: #FFFFFF; font-weight: 600; font-size: 15px; text-decoration: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me about a PhD</a>
 <a href="mailto:s.saha1@aston.ac.uk?subject=Postdoc%20enquiry" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #16181D; color: #16181D; font-weight: 600; font-size: 15px; text-decoration: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me about a postdoctoral position</a>
+</div>
 </div>
 </section>
 
