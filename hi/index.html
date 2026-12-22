@@ -393,6 +393,18 @@ html{scroll-padding-top:88px}
 
 
 /* responsive:end */
+
+/* Find me online: the highlight follows the pointer */
+.prof-chips a{transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+@media (hover:hover){
+.prof-chips:hover a:not(:hover){background:#FFFFFF !important;color:#16181D !important;border-color:#CFCDC4 !important}
+.prof-chips:hover a:not(:hover) svg{stroke:#0B5F63}
+.prof-chips a:hover{background:#0B5F63 !important;color:#FFFFFF !important;border-color:#0B5F63 !important;transform:translateY(-2px);box-shadow:0 6px 14px rgba(11,95,99,.22)}
+.prof-chips a:hover svg{stroke:#FFFFFF}
+}
+.prof-chips a:focus-visible{background:#0B5F63 !important;color:#FFFFFF !important;border-color:#0B5F63 !important;outline:3px solid #0B5F63;outline-offset:3px}
+.prof-chips a:focus-visible svg{stroke:#FFFFFF}
+@media (prefers-reduced-motion:reduce){.prof-chips a{transition:none}.prof-chips a:hover{transform:none}}
 </style>
 <style>html[lang="hi"] body *{letter-spacing:normal !important;text-transform:none !important}html[lang="hi"] p{text-align:left !important}html[lang="hi"] [style*="font-size: 11px"],html[lang="hi"] [style*="font-size: 12px"],html[lang="hi"] .cf-label{font-size:12.5px !important}html[lang="ja"] [style*="text-wrap: balance"]{word-break:keep-all;overflow-wrap:anywhere}</style>
 </head>
@@ -523,8 +535,8 @@ html{scroll-padding-top:88px}
 </div>
 <div style="height: 4px"></div>
 <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #4A4F5A">ऑनलाइन प्रोफ़ाइल</span>
-<nav aria-label="प्रोफ़ाइल" style="display: flex; flex-wrap: wrap; gap: 8px">
-<a href="https://scholar.google.com/citations?user=GR_YLTgAAAAJ&amp;hl=en" rel="me" style="display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 12px; border-radius: 999px; background: #0B5F63; color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg>Google Scholar</a>
+<nav aria-label="प्रोफ़ाइल" class="prof-chips" style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="https://scholar.google.com/citations?user=GR_YLTgAAAAJ&amp;hl=en" rel="me" style="display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid #0B5F63; background: #0B5F63; color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg>Google Scholar</a>
 <a href="https://dblp.org/pid/90/5199-2.html" rel="me" style="display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid #CFCDC4; background: #FFFFFF; color: #16181D; font-size: 14px; font-weight: 500; text-decoration: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B5F63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg>DBLP</a>
 <a href="https://orcid.org/0000-0002-4869-6620" rel="me" style="display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid #CFCDC4; background: #FFFFFF; color: #16181D; font-size: 14px; font-weight: 500; text-decoration: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B5F63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M8 9v6M12 9h2a3 3 0 0 1 0 6h-2z"></path></svg>ORCID</a>
 <a href="https://www.linkedin.com/in/sourav-saha-7a69a37b/" rel="me" style="display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid #CFCDC4; background: #FFFFFF; color: #16181D; font-size: 14px; font-weight: 500; text-decoration: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B5F63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>LinkedIn</a>
