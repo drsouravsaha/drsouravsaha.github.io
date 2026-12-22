@@ -35,7 +35,7 @@
     if (!window.matchMedia || !matchMedia('(pointer: coarse)').matches) return;
     Array.prototype.forEach.call(doc.querySelectorAll('a[href], button'), function (el) {
       if (el.dataset.tap) return;
-      if (el.closest('#saha-research')) return;
+      if (el.closest('#saha-research, #saha-teaching')) return;
       var cs = getComputedStyle(el);
       if (cs.display === 'inline' && el.closest('p, li, dd, td')) return;
       if (cs.display === 'none' || cs.position === 'absolute' || cs.position === 'fixed') return;

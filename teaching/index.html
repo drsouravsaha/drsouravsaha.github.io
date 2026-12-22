@@ -6,7 +6,7 @@
 <title>Teaching | Dr Sourav Saha, Aston University</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script src="/site.js?v=b49875d2fa" defer></script>
+<script src="/site.js?v=e96f934986" defer></script>
 <meta name="description" content="Teaching by Dr Sourav Saha at Aston University: secure networks, cyber resilient systems and database systems, with hands-on security labs.">
 <meta name="author" content="Dr Sourav Saha">
 <meta name="google-site-verification" content="Vnj4XeghNm4XC9XKbn9fBJT3zmEU0nPe27c9fgL9aj4">
@@ -129,7 +129,7 @@
  ]
 }
 </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Space+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#F6F5F1}
 a{color:#0B5F63}a:hover{color:#073F42}
@@ -224,6 +224,395 @@ html{scroll-padding-top:88px}
 @media (prefers-reduced-motion:reduce){.hero-fx::after{animation:none}}
 /* herofx:end */
 /* responsive:end */
+</style>
+<style>
+/* teaching sections */
+#saha-teaching{--ink:#16181d;--green:#0b5f63;--line:#d9dcd7;--headline:'SSTGrotesk','Space Grotesk',sans-serif;--text:#343e45;--mono:'SSTMono','IBM Plex Mono',monospace;color:var(--ink);background:#f6f5f1;font:400 17px/1.6 SSTInter,Inter,system-ui,sans-serif;isolation:isolate}
+#saha-teaching *{box-sizing:border-box}
+#saha-teaching :where(p,h1,h2,h3,figure,fieldset,legend){padding:0;border:0;margin:0}
+#saha-teaching :where(a,input):focus-visible{outline:3px solid #20777b;outline-offset:4px}
+#saha-teaching p{color:var(--text);text-wrap:pretty}
+#saha-teaching a{color:var(--green);text-underline-offset:4px}
+#saha-teaching section{scroll-margin-top:96px}
+#saha-teaching .bound{max-width:1320px;padding-inline:32px;margin-inline:auto}
+#saha-teaching .white{background:white;border-block:1px solid #dfdfd7}
+#saha-teaching .block{padding-block:clamp(42px,4vw,60px)}
+#saha-teaching .small{font:500 14px/1.45 var(--mono);text-transform:uppercase;letter-spacing:.085em;color:var(--green)}
+#saha-teaching .eyebrow{display:flex;align-items:center;gap:12px}
+#saha-teaching .eyebrow:before{content:"";width:33px;height:2px;background:var(--green)}
+#saha-teaching :is(h1,h2,h3){font-family:var(--headline);font-weight:700;line-height:1.14;letter-spacing:-.027em;text-wrap:balance}
+#saha-teaching h1{font-size:clamp(42px,4.2vw,56px);line-height:1.04;margin:18px 0 22px;letter-spacing:-.044em}
+#saha-teaching h1 em{font-style:normal;color:var(--green)}
+#saha-teaching h2{font-size:clamp(33px,3.1vw,44px);margin-top:8px}
+#saha-teaching h3{font-size:clamp(23px,1.94vw,28px);line-height:1.2}
+#saha-teaching .intro{display:grid;grid-template-columns:47fr 53fr;align-items:center;gap:6%;padding-block:clamp(45px,4.2vw,64px)}
+#saha-teaching .opening{font-size:clamp(17px,1.3vw,19px);line-height:1.63}
+#saha-teaching :is(.icons,.only,.choose){position:absolute;clip-path:inset(50%);overflow:hidden;height:1px;width:1px}
+#saha-teaching .links{display:flex;align-items:center;gap:15px 26px;margin-top:28px;flex-wrap:wrap}
+#saha-teaching .links a{display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;text-decoration:none;gap:10px;min-height:48px}
+#saha-teaching .links .primary{background:var(--green);padding:12px 22px;color:white;border-radius:8px}
+#saha-teaching .links .primary:hover{background:#053f43}
+#saha-teaching .links .secondary:hover{text-decoration:underline}
+#saha-teaching .secondary span{font-size:20px;line-height:1}
+#saha-teaching .console{min-width:0;overflow:hidden;border-radius:15px;background:#121a21;color:#e9eff4;font:400 clamp(14px,1.13vw,16px)/1.62 var(--mono);box-shadow:0 13px 26px -11px #14262844,0 2px 4px #14262814}
+#saha-teaching .bar{display:flex;align-items:center;gap:18px;color:#d2dbe2;background:#222e37;padding:13px 22px;font-size:.91em}
+#saha-teaching .lights{display:flex;gap:7px}
+#saha-teaching .lights i{width:11px;height:11px;border-radius:50%;background:#fa7568}
+#saha-teaching .lights i:nth-child(2){background:#ffc55e}
+#saha-teaching .lights i:last-child{background:#59d695}
+#saha-teaching .log{padding:20px 27px 12px;overflow-wrap:anywhere}
+#saha-teaching .prompt{color:#82ebcc;font-weight:500}
+#saha-teaching .readout{color:#b6c4cf}
+#saha-teaching .events{margin:17px 0}
+#saha-teaching .events div, #saha-teaching .result{display:grid;grid-template-columns:8ch 1fr;gap:20px}
+#saha-teaching .time{color:#a7b8c9}
+#saha-teaching .warning{color:#ffad8f;font-weight:500}
+#saha-teaching .result{color:#e9eff4}
+#saha-teaching .result strong{color:#82ebcc;font-weight:500}
+#saha-teaching .run6 strong{color:#ffad8f}
+#saha-teaching .run7 strong{color:#a4cfff}
+#saha-teaching .recovered.meter i{width:100%}
+#saha-teaching .run2 .meter i{background:#ffad8f}
+#saha-teaching .countdown{display:none;float:right;align-items:center;gap:.6ch;color:#adc4d0;font-size:.86em;line-height:1.25;margin-top:.28em}
+#saha-teaching .countdown span{height:1.25em;overflow:hidden}
+#saha-teaching .countdown i{display:block;font-style:normal}
+#saha-teaching .download{white-space:nowrap}
+#saha-teaching .meter{display:inline-block;vertical-align:.08em;width:6.7ch;height:.48em;border-radius:2px;background:#485964;overflow:hidden}
+#saha-teaching .meter i{display:block;width:68%;height:100%;background:#82ebcc;transform-origin:left}
+#saha-teaching .cursor{display:inline-block;width:.55em;height:1.07em;background:#8fe6d8;vertical-align:-.15em}
+#saha-teaching .console figcaption{font:400 14px/1.52 SSTInter,Inter,system-ui,sans-serif;color:#c3d0d7;padding:14px 27px 18px;border-top:1px solid #32414a;text-wrap:pretty}
+#saha-teaching .sectionhead{display:flex;align-items:center;gap:14px;justify-content:space-between}
+#saha-teaching .aston{width:125px;height:auto}
+#saha-teaching .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(15px,1.7vw,26px);margin-top:28px}
+#saha-teaching .theme0{--accent:#0b5f63;--soft:#e4f2ed;--grid:#c7e0d8}
+#saha-teaching .theme1{--accent:#67438e;--soft:#efebf9;--grid:#dad0eb}
+#saha-teaching .theme2{--accent:#8f510e;--soft:#fcf0d9;--grid:#ecd8b5}
+#saha-teaching .module{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:white;padding:0!important}
+#saha-teaching .graphic{background-color:var(--soft);background-image:radial-gradient(var(--grid) 1px,transparent 1.15px);background-size:16px 16px}
+#saha-teaching .art{overflow:hidden;background:var(--soft)}
+#saha-teaching .theme1 .art{background:radial-gradient(ellipse at 50% 58%,#fcfaff 2%,#eee7fb 70%,#eae4f7)}
+#saha-teaching .theme0 .art{background:repeating-linear-gradient(26.56deg,#77b7a244 0 1px,transparent 1px 18px),repeating-linear-gradient(-26.56deg,#77b7a244 0 1px,transparent 1px 18px),linear-gradient(150deg,#e9f7f1,#d8f0e8)}
+#saha-teaching .theme2 .art{background-color:#fdf1dc;background-image:radial-gradient(#e9d4b3 .9px,transparent 1px);background-size:15px 15px}
+#saha-teaching .module-picture{display:block;width:100%;height:clamp(118px,10vw,151px)}
+#saha-teaching .course{padding:24px clamp(19px,1.85vw,27px) 26px;font-size:16px}
+#saha-teaching .code{color:var(--accent);font:700 clamp(23px,1.85vw,27px)/1.12 var(--headline);letter-spacing:.015em}
+#saha-teaching .course h3{margin:10px 0 8px;min-height:2.4em;font-size:clamp(22px,1.82vw,26px)}
+#saha-teaching .level{font-size:14px;color:#49535b;font-weight:500;margin-bottom:12px}
+#saha-teaching .intro-text{margin:15px 0 26px}
+#saha-teaching .pause{cursor:pointer;color:var(--green);font-size:14px;display:flex;align-items:center;gap:8px;min-height:42px}
+#saha-teaching input{margin:0;accent-color:var(--green)}
+#saha-teaching .pause input{width:17px;height:17px}
+#saha-teaching fieldset{min-width:0}
+#saha-teaching .lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative}
+#saha-teaching .choice{grid-row:1;border-bottom:2px solid #cecfc8;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:52px;font-size:17px;font-weight:600;color:#47535b}
+#saha-teaching .choice:hover{background:#e2eae6}
+#saha-teaching .choose:focus-visible+.choice{outline:3px solid #167974;outline-offset:-3px}
+#saha-teaching .choose:checked+.choice{border-color:var(--green);color:var(--green);box-shadow:inset 0 -1px var(--green)}
+#saha-teaching .view{grid-column:1/-1;display:none}
+#saha-teaching #sst-pick0:checked~#sst-lab0, #saha-teaching #sst-pick1:checked~#sst-lab1, #saha-teaching #sst-pick2:checked~#sst-lab2{display:block}
+#saha-teaching .lesson{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:clamp(30px,4.5vw,68px);margin:32px 0 24px}
+#saha-teaching .case p{margin:10px 0 20px;font-size:16px}
+#saha-teaching .scene{border-radius:13px;overflow:hidden;border:1px solid var(--line);background:white}
+#saha-teaching .diagram{width:100%;display:block;max-height:245px;font:600 23px var(--headline)}
+#saha-teaching .scene figcaption{padding:14px 22px;font-size:15px;line-height:1.48;min-height:73px;display:grid;align-items:center}
+#saha-teaching .scene figcaption .phase{grid-area:1 / 1}
+#saha-teaching .scene figcaption strong{color:var(--shade)}
+#saha-teaching .still-note{display:none}
+#saha-teaching .row{isolation:isolate}
+#saha-teaching .row::before{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1px solid var(--shade);background:var(--wash);visibility:var(--active);z-index:-1}
+#saha-teaching .number{font:500 14px/1 var(--mono);width:21px;height:21px;display:grid;place-items:center;border-radius:50%;margin-top:2px;position:relative;color:var(--shade);border:1px solid currentColor}
+#saha-teaching .number::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--shade);opacity:.1;visibility:var(--active)}
+#saha-teaching .phase{visibility:var(--active)}
+#saha-teaching .phase0{--shade:#9e3926}
+#saha-teaching .row0, #saha-teaching .phase0{--active:var(--sst-v0)}
+#saha-teaching .lesson:has(.row0 :checked){--sst-v0:visible;--sst-v1:hidden;--sst-v2:hidden;--sequence:sstCycle0}
+#saha-teaching .row1, #saha-teaching .phase1{--active:var(--sst-v1)}
+#saha-teaching .lesson:has(.row1 :checked){--sst-v0:hidden;--sst-v1:visible;--sst-v2:hidden;--sequence:sstCycle1}
+#saha-teaching .row2, #saha-teaching .phase2{--active:var(--sst-v2)}
+#saha-teaching .lesson:has(.row2 :checked){--sst-v0:hidden;--sst-v1:hidden;--sst-v2:visible;--sequence:sstCycle2}
+@media screen and (prefers-reduced-motion:no-preference){
+#saha-teaching .lesson{animation:var(--sequence,none) 18s step-end infinite}
+#saha-teaching .lesson:has(.row:active){animation-name:none}
+}
+@keyframes sstCycle0{
+0%{--sst-v0:visible;--sst-v1:hidden;--sst-v2:hidden;}
+33.333333%{--sst-v0:hidden;--sst-v1:visible;--sst-v2:hidden;}
+66.666667%{--sst-v0:hidden;--sst-v1:hidden;--sst-v2:visible;}
+100%{--sst-v0:visible;--sst-v1:hidden;--sst-v2:hidden;}}
+@keyframes sstCycle1{
+0%{--sst-v0:hidden;--sst-v1:visible;--sst-v2:hidden;}
+33.333333%{--sst-v0:hidden;--sst-v1:hidden;--sst-v2:visible;}
+66.666667%{--sst-v0:visible;--sst-v1:hidden;--sst-v2:hidden;}
+100%{--sst-v0:hidden;--sst-v1:visible;--sst-v2:hidden;}}
+@keyframes sstCycle2{
+0%{--sst-v0:hidden;--sst-v1:hidden;--sst-v2:visible;}
+33.333333%{--sst-v0:visible;--sst-v1:hidden;--sst-v2:hidden;}
+66.666667%{--sst-v0:hidden;--sst-v1:visible;--sst-v2:hidden;}
+100%{--sst-v0:hidden;--sst-v1:hidden;--sst-v2:visible;}}
+#saha-teaching .row{display:grid;position:relative;grid-template-columns:19px 86px auto;gap:13px;padding:21px 18px;cursor:pointer;align-items:start;background:white;border:1px solid #d9dcd7;border-radius:11px;--shade:#9e3926;--wash:#fff5ee}
+#saha-teaching .row1, #saha-teaching .phase1{--shade:#674193;--wash:#f6f2fc}
+#saha-teaching .row2, #saha-teaching .phase2{--shade:var(--green);--wash:#e8f5ef}
+#saha-teaching .row+.row{margin-top:13px}
+#saha-teaching .row:hover{box-shadow:0 0 0 1px var(--shade)}
+#saha-teaching .row:has(:focus-visible){outline:3px solid var(--shade);outline-offset:3px}
+#saha-teaching .stage{font:600 20px/1.24 var(--headline);color:var(--shade)}
+#saha-teaching .explain{font-size:16px;line-height:1.55;color:var(--text);text-wrap:pretty}
+#saha-teaching .assignment{border-top:1px solid #ced1cc;display:flex;gap:10px 23px;align-items:baseline;padding-top:23px}
+#saha-teaching .assignment .small{flex:none}
+#saha-teaching .assignment p{font-size:16px}
+@media(prefers-reduced-motion:no-preference){
+#saha-teaching .trace{animation:sstFlow 10s linear infinite}
+#saha-teaching .wave{animation:sstWave 3s ease-in-out infinite}
+#saha-teaching .w2{animation-delay:.32s}
+#saha-teaching .w3{animation-delay:.65s}
+#saha-teaching .packet, #saha-teaching .packet2, #saha-teaching .backpacket{animation:sstMove 3.6s ease-in-out infinite}
+#saha-teaching .packet2{animation-delay:1.55s;animation-fill-mode:both}
+#saha-teaching .backpacket{animation-name:sstBack}
+}
+@media(prefers-reduced-motion:reduce){
+#saha-teaching .pause, #saha-teaching .auto-note{display:none}
+#saha-teaching .still-note{display:inline}}
+@keyframes sstBlink{
+50%{opacity:0}}
+@keyframes sstFlow{
+to{stroke-dashoffset:-143}}
+@keyframes sstWave{
+0%,55%,100%{opacity:1}
+25%{opacity:.28}}
+@keyframes sstMove{
+0%{opacity:0;transform:translateX(0)}
+10%,32%{opacity:1}
+47%,100%{opacity:0;transform:translateX(80px)}}
+@keyframes sstBack{
+0%{opacity:0;transform:translateX(0)}
+10%,32%{opacity:1}
+47%,100%{opacity:0;transform:translateX(-80px)}}
+#saha-teaching .term-toggle{margin:-6px -5px -6px auto;width:30px;height:30px;color:#c4d5da;display:none;cursor:pointer;align-items:center;justify-content:center;border-radius:5px}
+#saha-teaching .term-toggle:hover{background:#31434f;color:white}
+#saha-teaching .term-toggle:focus-within{outline:2px solid #9fe4d2}
+#saha-teaching .term-toggle .playing, #saha-teaching .term-toggle:has(:checked) .pausing{display:none}
+#saha-teaching .term-toggle:has(:checked) .playing{display:block}
+#saha-teaching .command{white-space:nowrap;letter-spacing:normal;font-variant-ligatures:none}
+#saha-teaching .typed{display:inline-block;vertical-align:top;overflow:hidden}
+#saha-teaching .caret{display:none;width:.55em;height:1.06em;vertical-align:-.14em;margin-left:1px;background:#8fe6d8}
+@media screen and (prefers-reduced-motion:no-preference){
+#saha-teaching .term-toggle{display:flex}
+#saha-teaching .log{--period:16s}
+#saha-teaching .meter i{animation:sstDownload var(--period) ease-out infinite}
+#saha-teaching .typed{animation:sstTyping var(--period) linear infinite}
+#saha-teaching .caret{display:inline-block;animation:sstCaret var(--period) step-end infinite}
+#saha-teaching .cursor{animation:sstBlink 1.1s step-end infinite}
+#saha-teaching .run1{animation:sstRead var(--period) linear infinite}
+#saha-teaching .run2{animation:sstFile var(--period) linear infinite}
+#saha-teaching .run3{animation:sstReset var(--period) linear infinite}
+#saha-teaching .run4{animation:sstServer var(--period) linear infinite}
+#saha-teaching .run5{animation:sstFlag var(--period) linear infinite}
+#saha-teaching .run6{animation:sstVerdict var(--period) linear infinite}
+#saha-teaching .run7{animation:sstResume var(--period) linear infinite}
+#saha-teaching .recovered.meter i{animation:sstRestore var(--period) ease-in-out infinite}
+#saha-teaching .complete{animation:sstFull var(--period) linear infinite}
+#saha-teaching .run8{animation:sstVerified var(--period) linear infinite}
+#saha-teaching .run9{animation:sstReady var(--period) linear infinite}
+#saha-teaching .countdown{display:flex}
+#saha-teaching .countdown i{animation:sstCount var(--period) step-end infinite}
+#saha-teaching .console:has(.term-toggle :checked) .log *{animation-play-state:paused!important}
+}
+@keyframes sstTyping{
+0%,2%{width:0;animation-timing-function:steps(22,end)}
+20.75%,98%{width:22ch;opacity:1}
+100%{width:22ch;opacity:0}}
+@keyframes sstCaret{
+0%,100%{opacity:1}
+23%{opacity:0}}
+@keyframes sstRead{
+0%,23%,100%{opacity:0}
+24%,98%{opacity:1}}
+@keyframes sstFile{
+0%,29%,100%{opacity:0}
+30%,98%{opacity:1}}
+@keyframes sstDownload{
+0%,29%{transform:scaleX(0)}
+34.5%,100%{transform:scaleX(1)}}
+@keyframes sstReset{
+0%,35%,100%{opacity:0}
+36%,98%{opacity:1}}
+@keyframes sstServer{
+0%,41%,100%{opacity:0}
+42%,98%{opacity:1}}
+@keyframes sstFlag{
+0%,47%,100%{opacity:0}
+48.5%,98%{opacity:1}}
+@keyframes sstVerdict{
+0%,53%,100%{opacity:0}
+54%,98%{opacity:1}}
+@keyframes sstResume{
+0%,59%,100%{opacity:0}
+60%,98%{opacity:1}}
+@keyframes sstRestore{
+0%,60%{transform:scaleX(.68)}
+67%,100%{transform:scaleX(1)}}
+@keyframes sstFull{
+0%,66%{opacity:0}
+67%,100%{opacity:1}}
+@keyframes sstVerified{
+0%,71%,100%{opacity:0}
+72.5%,98%{opacity:1}}
+@keyframes sstReady{
+0%,75%,100%{opacity:0}
+76%,98%{opacity:1}}
+@keyframes sstCount{
+0%,75%{transform:translateY(0)}
+81.25%{transform:translateY(-25%)}
+87.5%{transform:translateY(-50%)}
+93.75%,100%{transform:translateY(-75%)}}
+@media(max-width:1120px){
+#saha-teaching .intro{gap:4%}
+#saha-teaching .links{gap:18px}
+#saha-teaching .links a{font-size:15px}
+#saha-teaching .links .primary{padding-inline:17px}
+#saha-teaching .course p:not(.level,.code){font-size:15px}
+#saha-teaching .row{padding:16px;grid-template-columns:18px auto;gap:7px 10px}
+#saha-teaching .explain{grid-column:2;font-size:15px}
+#saha-teaching .lesson{gap:26px;grid-template-columns:1fr 1fr}
+}
+@media(max-width:980px){
+#saha-teaching .intro{grid-template-columns:1fr 1.09fr;gap:24px}
+#saha-teaching .console{font-size:13px}
+#saha-teaching .log{padding:18px 19px 12px}
+#saha-teaching .console figcaption{padding:14px 19px}
+#saha-teaching h1{font-size:clamp(38px,4.8vw,46px)}
+#saha-teaching .opening{font-size:16px}
+#saha-teaching .course h3{min-height:0}
+#saha-teaching .cards{grid-template-columns:1fr}
+#saha-teaching .module{display:grid;grid-template-columns:30% 1fr}
+#saha-teaching .art{display:grid;place-items:center}
+#saha-teaching .course{padding:22px 25px}
+#saha-teaching .course h3{margin:6px 0}
+#saha-teaching .level{margin-bottom:9px}
+}
+@media(max-width:840px){
+#saha-teaching .intro{grid-template-columns:1fr;gap:26px;padding-block:37px}
+#saha-teaching h1 br{display:none}
+#saha-teaching .console{font-size:15px}
+#saha-teaching .log{padding:20px 24px 13px}
+#saha-teaching .console figcaption{padding:14px 24px}
+#saha-teaching .lesson{grid-template-columns:1fr}
+#saha-teaching .pause{font-size:13px;flex:none}
+#saha-teaching .row{grid-template-columns:19px 80px auto;gap:10px}
+#saha-teaching .explain{grid-column:auto}
+}
+@media(max-width:760px){
+#saha-teaching .bound{padding-inline:20px}
+#saha-teaching h1{font-size:clamp(36px,9.5vw,45px);margin:12px 0 16px}
+#saha-teaching .small{font-size:12.5px}
+#saha-teaching .links{margin-top:18px}
+#saha-teaching .links a{font-size:14px;min-height:45px}
+#saha-teaching .module{display:block}
+#saha-teaching .course{padding:20px}
+#saha-teaching .block{padding-block:35px}
+#saha-teaching .cards{margin-top:23px;gap:20px}
+#saha-teaching h2{font-size:30px}
+#saha-teaching .aston{width:94px}
+#saha-teaching #sst-labs .sectionhead{display:block}
+#saha-teaching .intro-text{font-size:16px;margin:7px 0 16px}
+#saha-teaching .choice{font-size:14px;line-height:1.32;text-align:center}
+#saha-teaching .lesson{margin:23px 0}
+#saha-teaching .assignment{display:grid;gap:7px}
+#saha-teaching .row{grid-template-columns:18px auto}
+#saha-teaching .explain{grid-column:2}
+#saha-teaching .case p{margin-bottom:15px}
+#saha-teaching .scene figcaption{font-size:14px;min-height:71px;padding:12px 16px}
+}
+@media(max-width:540px){
+#saha-teaching h1 br{display:block}
+#saha-teaching .intro{padding-block:30px;gap:24px}
+#saha-teaching .links{gap:18px}
+#saha-teaching .console{font-size:clamp(12px,3.36vw,15px);border-radius:11px}
+#saha-teaching .bar{padding:12px 16px;gap:10px;font-size:12px}
+#saha-teaching .lights{gap:5px}
+#saha-teaching .lights i{width:9px;height:9px}
+#saha-teaching .log{padding:17px 16px 10px}
+#saha-teaching .console figcaption{padding:12px 16px 15px;font-size:13px}
+#saha-teaching .events{margin:14px 0}
+#saha-teaching .events div, #saha-teaching .result{gap:13px}
+#saha-teaching .choice{font-size:13px}
+}
+@media(max-width:379px){
+#saha-teaching .bar{gap:8px}
+#saha-teaching .term-toggle{width:25px}
+#saha-teaching .links .primary{padding-inline:12px}
+#saha-teaching .links a{font-size:13px;gap:6px}
+#saha-teaching .links{gap:13px}
+#saha-teaching .aston{width:72px}
+#saha-teaching h2{font-size:27px}
+#saha-teaching .choice{font-size:12px}
+#saha-teaching .log{padding-inline:12px}
+#saha-teaching .events div, #saha-teaching .result{gap:8px}
+#saha-teaching .time{flex:none}
+}
+@media print{
+#saha-teaching .view{display:block!important}
+#saha-teaching .links, #saha-teaching .pause, #saha-teaching .choice{display:none}
+#saha-teaching .scene, #saha-teaching .module, #saha-teaching .row{break-inside:avoid}
+#saha-teaching .console{print-color-adjust:exact}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+#saha-teaching .beacon{transform-origin:168px 75px;animation:sstRipple 5.6s ease-out infinite}
+#saha-teaching .shackle{animation:sstLock 5.6s ease-in-out infinite}
+#saha-teaching .validated{stroke-dasharray:1;animation:sstConfirm 5.6s ease-in-out infinite}
+#saha-teaching .outbound{animation:sstSend 3.8s ease-in-out infinite}
+#saha-teaching .inbound{animation:sstReply 3.8s ease-in-out infinite}
+#saha-teaching .lamp{animation:sstLamp 2.7s steps(1) infinite}
+#saha-teaching .lamp1{animation-delay:-.9s}
+#saha-teaching .lamp2{animation-delay:-1.8s}
+#saha-teaching .scope-trace{stroke-dasharray:1;animation:sstTrace 3.8s linear infinite}
+#saha-teaching .matched{animation:sstMatch 5s ease-in-out infinite}
+#saha-teaching .m1{animation-delay:-3.35s}
+#saha-teaching .link-left, #saha-teaching .link-right{stroke-dasharray:1;animation:sstConnect 5s ease-in-out infinite}
+#saha-teaching .link-right{animation-delay:-4.3s}
+}
+@keyframes sstRipple{
+0%,26%,74%,100%{opacity:0;transform:scale(1)}
+29%{opacity:.7}
+70%{opacity:0;transform:scale(1.4)}}
+@keyframes sstLock{
+0%,12%,100%{transform:translateY(-9px)}
+25%,88%{transform:translateY(0)}}
+@keyframes sstConfirm{
+0%,26%,100%{stroke-dashoffset:1}
+39%,88%{stroke-dashoffset:0}}
+@keyframes sstSend{
+0%,47%,100%{opacity:0}
+6%,40%{opacity:1}
+0%{transform:translateX(0)}
+47%,100%{transform:translateX(68px)}}
+@keyframes sstReply{
+0%,51%{opacity:0;transform:translate(0,0)}
+58%,91%{opacity:1}
+72%{transform:translate(-34px,0)}
+84%{transform:translate(-49px,-15px)}
+99%,100%{transform:translate(-71px,-15px);opacity:0}}
+@keyframes sstLamp{
+0%,40%,62%,100%{fill:#ffcc6b}
+35%,51%{fill:#48e5ad}}
+@keyframes sstTrace{
+0%{stroke-dashoffset:1;opacity:1}
+77%,94%{stroke-dashoffset:0;opacity:1}
+100%{stroke-dashoffset:0;opacity:0}}
+@keyframes sstMatch{
+0%,66%,100%{opacity:0}
+9%,55%{opacity:1}}
+@keyframes sstConnect{
+0%,9%{stroke-dashoffset:1;opacity:0}
+10%{opacity:1}
+22%,48%{stroke-dashoffset:0;opacity:1}
+60%,100%{stroke-dashoffset:0;opacity:0}}
+
+#saha-teaching:has(#sst-still:checked) :is(.lesson,.lesson *,.art *){animation-play-state:paused!important}
+/* site fit */
+#saha-teaching .eyebrow,#saha-teaching .sectionhead .small{font-size:17px}
+@media (max-width:379px){#saha-teaching .eyebrow,#saha-teaching .sectionhead .small{font-size:15px}}
+
 </style>
 </head>
 <body>
@@ -333,114 +722,247 @@ html{scroll-padding-top:88px}
 </nav>
 </header>
 <main>
-<section class="hero-fx" style="max-width: 1320px; margin: 0 auto; padding: 72px 32px 64px; display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: center">
-<div style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 17px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #0B5F63">Teaching</p>
-<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 52px; line-height: 1.08; letter-spacing: -0.02em">Learn security by attacking it, then defending it</h1>
-<p style="margin: 0; font-size: 19px; color: #2C3038; max-width: 620px">Students do more than read about attacks: they reproduce them safely in the lab, detect them in real network traffic, and write the code that prevents them.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px"><span style="font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 999px; background: #E3EEEC; color: #16181D">Hands-on Python labs</span></div>
-</div>
-<figure aria-label="Example output from a student detection lab" style="flex: 1 1 420px; max-width: 520px; margin: 0; border-radius: 14px; overflow: hidden; background: #111111; box-shadow: 0 12px 32px rgba(22,24,29,0.18)">
-<div style="display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: #1E1E1E"><span style="width: 11px; height: 11px; border-radius: 50%; background: #FF5F57"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #FEBC2E"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #28C840"></span><span style="margin-left: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #9A9A9A">lab7 — detect the attack</span></div>
-<pre style="margin: 0; padding: 20px 22px 24px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; line-height: 1.7; color: #E8EAED; white-space: pre-wrap"><span style="color: #8A8F98">$ </span>python part3_detect.py
-<span style="color: #8A8F98">reading captures/rst_injection.pcap …</span>
-
-<span style="color: #FF8A80; font-weight: 600">ATTACK DETECTED</span>: a RST claiming to be from 10.0.2.6
-  killed the connection.
-  RST seq = 2020 ;  receiver expected 2020
-<span style="color: #DA8FDC">  → seq matches exactly: this reset was crafted.</span>
-
-<span style="color: #6FD0C8">✓ PASS</span>  detector found the forged reset
-<span style="color: #8A8F98">$ </span><span style="display: inline-block; width: 9px; height: 17px; background: #6FD0C8; vertical-align: -3px"></span></pre>
-<figcaption style="padding: 0 22px 18px; font-size: 13px; color: #9A9A9A">From a transport-layer lab: students write a detector that catches a forged TCP reset.</figcaption>
+<section id="saha-teaching" aria-labelledby="sst-title" lang="en-GB">
+ <svg class="icons" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <g id="sst-server">
+  <path d="M-50-32-29-48H49L31-32Z" fill="#dcfaf4"/>
+  <path d="M31-32 49-48V26L31 43Z" fill="#438582"/>
+  <path d="M31-7 49-23M31 18 49 2"/>
+  <g id="sst-bay">
+   <rect x="-50" y="-32" width="81" height="25" rx="4" fill="#a0d8ce"/>
+   <path d="M-43-25h64" stroke="white" stroke-width="1.4"/>
+   <path d="M-40-18h19" stroke-width="4"/>
+   <circle cx="9" cy="-18" r="3" fill="#fff"/><circle cx="20" cy="-18" r="3" fill="#f9c053"/>
+  </g>
+  <use href="#sst-bay" y="25"/><use href="#sst-bay" y="50"/>
+ </g>
+ <g id="sst-pc">
+  <rect x="-53" y="-40" width="106" height="74" rx="6" fill="#1c4653"/>
+  <rect x="-46" y="-33" width="92" height="59" rx="2" fill="#e9fff7"/>
+  <path d="M-53 34h106l12 6q0 6-7 6H-58q-7 0-7-6Z" fill="#c0d2d6"/>
+  <path d="M-17 38H17"/>
+  <path d="m-22-16 13 12-13 12m19 0h21" stroke="#086861" stroke-width="6"/>
+ </g>
+ <g id="sst-router">
+  <path d="M-41-6V-31M41-6V-31" stroke-width="6"/>
+  <rect x="-54" y="-4" width="108" height="32" rx="8" fill="white"/>
+  <path d="M-46 21h91" stroke="currentColor" stroke-width="5"/>
+  <circle cx="-38" cy="9" r="3" fill="currentColor"/><circle cx="-26" cy="9" r="3" fill="currentColor"/><path d="M15 9h22"/>
+  <g stroke="currentColor" stroke-width="6">
+   <path d="M-28-42q28-25 56 0" class="wave w3"/><path d="M-16-31q16-14 32 0" class="wave w2"/><circle cy="-19" r="2"/>
+  </g>
+ </g>
+ <g id="sst-letter">
+  <rect x="-50" y="-34" width="100" height="68" rx="8" fill="#fbf8ff"/>
+  <path d="M-47 29-12-3m59 32L12-3" stroke="#807ba0"/>
+  <path d="M-48-30-6 3q6 5 12 0l42-33q-2-4-8-4H-40q-7 0-8 4Z" fill="#cfbfe9"/>
+  <circle cy="6" r="12" fill="#7358a1"/><path d="m-5 6 4 4 7-8" stroke="white" stroke-width="3"/>
+ </g>
+ <g id="sst-shield">
+  <path d="M0-43q17 13 34 14V-3Q34 22 0 42-34 22-34-3V-29Q-17-30 0-43Z" fill="currentColor"/>
+  <path d="M0-34q12 8 27 10V-3Q27 18 0 33" stroke="#fff" opacity=".55"/>
+  <path d="m-14-2 10 11 19-21" stroke="white" stroke-width="6"/>
+ </g>
+ <g id="sst-db">
+  <g id="sst-db-low"><path d="M-40-20V6a40 14 0 0 0 80 0V-20" fill="#f4bb6a"/><path d="M-29-12V8" stroke="#ffe8ae" stroke-width="5"/></g>
+  <use href="#sst-db-low" y="22"/><use href="#sst-db-low"/><use href="#sst-db-low" y="-22"/>
+  <ellipse cy="-42" rx="40" ry="14" fill="#ffe3aa"/>
+  <ellipse cy="-42" rx="28" ry="8" stroke="#c48533" stroke-width="1.5"/>
+ </g>
+ <g id="sst-badge">
+  <rect x="-38" y="-32" width="76" height="64" rx="6" fill="#fff"/>
+  <path d="M-38-16h76M-15-16v48M-38 0h76m-76 16h76" stroke-width="1.7"/>
+  <path d="M-38-17v-9q0-6 6-6h64q6 0 6 6v9Z" fill="#ec9c4d"/>
+  <path d="M-5-8h27m-27 16h20m-20 16h17" stroke="#996530"/>
+ </g>
+ <g id="sst-risk"><path d="M-4-27q4-6 8 0L32 21q3 6-5 6H-27q-8 0-5-6Z" fill="#ffd688" stroke="#8d451f"/><path d="M0-9V7m0 9v1" stroke="#8d451f" stroke-width="5"/></g>
+</defs></svg>
+ <div class="bound intro">
+ <div class="lead"><p class="small eyebrow">Teaching</p>
+ <h1 id="sst-title">How do I teach <br><em>cybersecurity?</em></h1>
+ <p class="opening">Why did a connection drop? Can we trust this Wi-Fi network? In my labs, students use packet captures and server logs to test their explanations and improve their defences.</p>
+ <div class="links"><a class="primary" href="#sst-labs"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></svg>Explore the labs</a><a class="secondary" href="#sst-modules">View modules <span aria-hidden="true">↓</span></a></div></div>
+ <figure class="console" aria-label="Illustrative output from the Lab 7 TCP reset detector">
+ <div class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>lab7 — detect the attack</span>
+  <label class="term-toggle" title="Pause or resume the terminal"><input type="checkbox" class="only" aria-label="Pause terminal animation"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path class="pausing" d="M4 3h3v10H4zm5 0h3v10H9z"/><path class="playing" d="M4 2l10 6-10 6z"/></svg></label>
+ </div>
+ <div class="log">
+  <div class="command"><span class="prompt">$</span> <span class="typed">python part3_detect.py</span><i class="caret" aria-hidden="true"></i></div>
+  <div class="readout run1">Checking captures and lab log …</div>
+  <div class="events">
+   <div class="run2"><span class="time">10:42:01</span><span class="download">lab-data.zip <span class="meter" aria-hidden="true"><i></i></span> 68%</span></div>
+   <div class="run3"><span class="time">10:42:03</span><span class="warning">Laptop received TCP reset</span></div>
+   <div class="run4"><span class="time">10:42:03</span><span>No reset in server trace</span></div>
+   <div class="run5"><span class="time">10:42:03</span><span>Simulator sent the reset</span></div>
+  </div>
+  <div class="result run6"><strong>DETECTED</strong><span>Forged TCP reset</span></div>
+  <div class="result run7"><strong>RESUMED</strong><span class="download">lab-data.zip <span class="meter recovered" aria-hidden="true"><i></i></span> <span class="complete">100%</span></span></div>
+  <div class="result run8"><strong>VERIFIED</strong><span>File checksum matches</span></div>
+  <div class="cursorline run9" aria-hidden="true"><span class="prompt">$</span> <i class="cursor"></i><span class="countdown">Replay in <span><i>4s<br>3s<br>2s<br>1s</i></span></span></div>
+ </div>
+ <figcaption>Lab 7 · Who stopped the download at 68%? Students compare both packet captures with the simulator’s log, then verify the recovered file.</figcaption>
 </figure>
-</section>
 
-<section aria-labelledby="modules" style="background: #FFFFFF; border-top: 1px solid #DDDBD3; border-bottom: 1px solid #DDDBD3">
-<div style="max-width: 1320px; margin: 0 auto; padding: 64px 32px 72px; display: flex; flex-direction: column; gap: 28px">
-<div style="display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between">
-<div style="display: flex; flex-direction: column; gap: 10px">
-<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #0B5F63">Modules at Aston University</p>
-<h2 id="modules" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.1; font-weight: 700">What I teach</h2>
-</div>
-<img loading="lazy" decoding="async" src="/images/aston-logo.png" alt="Aston University, Birmingham UK" style="height: 56px; width: auto; display: block">
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 20px">
-<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 10px; padding: 28px; border-radius: 14px; background: #FFFFFF; border: 1px solid #DDDBD3; border-top: 6px solid #0B5F63">
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 500; color: #0B5F63">DG2OPS</span>
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; line-height: 1.2; font-weight: 700">Secure Networks and Operating Systems</h3>
-<span style="font-size: 14px; color: #4A4F5A">Undergraduate, years 2 and 3 · I lead the Secure Networks component</span>
-<p style="margin: 4px 0 0; font-size: 16px; color: #2C3038">How networks are attacked and defended, from packets to protocols.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px"><span style="font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 999px; background: #F1F1EE; color: #16181D">Network attacks</span><span style="font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 999px; background: #F1F1EE; color: #16181D">Wireless security</span><span style="font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 999px; background: #F1F1EE; color: #16181D">TLS and secure services</span></div>
-</div>
-<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 10px; padding: 28px; border-radius: 14px; background: #FFFFFF; border: 1px solid #DDDBD3; border-top: 6px solid #A626AA">
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 500; color: #A626AA">DG4CRS · from 2027</span>
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; line-height: 1.2; font-weight: 700">Cyber Resilient Systems</h3>
-<span style="font-size: 14px; color: #4A4F5A">New module</span>
-<p style="margin: 4px 0 0; font-size: 16px; color: #2C3038">How real systems are designed to be secure, from cryptography to TLS/HTTPS and end-to-end encrypted messaging. Students finish by analysing a system of their choice.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px"><span style="font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 999px; background: #F1F1EE; color: #16181D">Cryptography</span><span style="font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 999px; background: #F1F1EE; color: #16181D">Secure networks</span><span style="font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 999px; background: #F1F1EE; color: #16181D">HTTPS, WhatsApp, secure email</span></div>
-<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px; padding-top: 14px; border-top: 1px solid #EBD3EC"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #A626AA">Questions students will answer</span><ul style="margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; color: #2C3038"><li>What makes Signal private?</li><li>Why use HTTPS rather than HTTP?</li><li>How are contactless payments secured?</li></ul>
-</div>
-</div>
-<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 10px; padding: 28px; border-radius: 14px; background: #FFFFFF; border: 1px solid #DDDBD3; border-top: 6px solid #000061">
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 500; color: #000061">Postgraduate module</span>
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; line-height: 1.2; font-weight: 700">Database Systems</h3>
-<span style="font-size: 14px; color: #4A4F5A">Taught postgraduate level</span>
-<p style="margin: 4px 0 0; font-size: 16px; color: #2C3038">Designing reliable relational databases, taught visually from the start.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px"><span style="font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 999px; background: #F1F1EE; color: #16181D">ER modelling</span><span style="font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 999px; background: #F1F1EE; color: #16181D">Normalisation</span><span style="font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 999px; background: #F1F1EE; color: #16181D">SQL</span></div>
-</div>
-</div>
-</div>
-</section>
-
-<section aria-labelledby="labs" style="max-width: 1320px; margin: 0 auto; padding: 56px 32px; display: flex; flex-direction: column; gap: 22px">
-<div style="display: flex; flex-direction: column; gap: 10px">
-<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #0B5F63">Inside the labs</p>
-<h2 id="labs" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1.2; font-weight: 600">What students build</h2>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 16px">
-<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 10px; padding: 22px 24px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDDBD3; border-left: 4px solid #B5121B">
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #B5121B">Transport layer</span>
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 19px; line-height: 1.25; font-weight: 600">TCP and UDP under attack</h3>
-<div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 999px; background: #F1F1EE; color: #16181D">SYN flooding</span><span style="font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 999px; background: #F1F1EE; color: #16181D">RST injection</span></div>
-</div>
-<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 10px; padding: 22px 24px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDDBD3; border-left: 4px solid #000061">
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #000061">Wireless</span>
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 19px; line-height: 1.25; font-weight: 600">Rogue Wi-Fi detectors</h3>
-<div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 999px; background: #F1F1EE; color: #16181D">Deauthentication</span><span style="font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 999px; background: #F1F1EE; color: #16181D">Evil twin</span></div>
-</div>
-<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 10px; padding: 22px 24px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDDBD3; border-left: 4px solid #A626AA">
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #A626AA">Fundamentals</span>
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 19px; line-height: 1.25; font-weight: 600">Hands-on cryptography</h3>
-<div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 999px; background: #F1F1EE; color: #16181D">MACs</span><span style="font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 999px; background: #F1F1EE; color: #16181D">Signatures</span></div>
-</div>
-</div>
-</section>
-
-<section aria-labelledby="loop">
-<div style="max-width: 1320px; margin: 0 auto; padding: 56px 32px 64px; display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 10px">
-<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #0B5F63">The teaching loop</p>
-<h2 id="loop" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; line-height: 1.2; font-weight: 600">Every topic in three steps</h2>
-</div>
-<div class="steps3" style="display: flex; flex-wrap: wrap; gap: 16px">
-<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDDBD3; border-top: 4px solid #B5121B">
-<div style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 10px; background: #B5121B; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h5.5v5.5"></path><path d="M20 4l-9 9"></path><path d="M10 6H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"></path></svg></span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #B5121B">STEP 1</span></div>
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">Attack</h3>
-</div>
-<span aria-hidden="true" style="align-self: center; font-size: 28px; color: #B5B3AA">→</span>
-<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDDBD3; border-top: 4px solid #A626AA">
-<div style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 10px; background: #A626AA; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path><path d="M11 8v3l2 2"></path></svg></span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #A626AA">STEP 2</span></div>
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">Detect</h3>
-</div>
-<span aria-hidden="true" style="align-self: center; font-size: 28px; color: #B5B3AA">→</span>
-<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDDBD3; border-top: 4px solid #0B5F63">
-<div style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 10px; background: #0B5F63; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg></span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #0B5F63">STEP 3</span></div>
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">Defend</h3>
-</div>
-</div>
-</div>
-</section>
+ </div>
+ <section class="white" id="sst-modules" aria-labelledby="sst-courses">
+ <div class="bound block"><div class="sectionhead"><div><p class="small">Aston University</p><h2 id="sst-courses">What I teach</h2></div>
+ <img loading="lazy" decoding="async" class="aston" src="/images/aston-logo.png" alt="Aston University, Birmingham UK"></div>
+ <div class="cards"><article class="module theme1">
+ <div class="art"><svg class="module-picture" viewBox="0 0 336 150" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round"><defs><linearGradient id="sst-armour" x2="0" y2="1"><stop offset="0.00" stop-color="#b998ee"/><stop offset="0.50" stop-color="#8059c5"/><stop offset="1.00" stop-color="#593890"/></linearGradient><linearGradient id="sst-lock" x2="0" y2="1"><stop offset="0.00" stop-color="#ffedab"/><stop offset="1.00" stop-color="#ffbd5b"/></linearGradient></defs>
+ <g stroke="#bfb0dc" stroke-width="1">
+  <circle cx="168" cy="75" r="67" stroke-dasharray="2 6"/>
+  <circle cx="168" cy="75" r="55" fill="#e2d8f5" stroke="none"/>
+  <circle class="beacon" cx="168" cy="75" r="53" stroke="#9772c4" stroke-width="2"/>
+ </g>
+ <g stroke="#997ac7" stroke-width="1.75">
+ <path d="M68 31h29l15 15h34M29 107h44l16-16h47M307 44h-39l-13 13h-48M273 119h-28l-20-20h-27"/>
+ <path d="M17 51h16m52 23h51m61 1h55m51 15h17M219 37l11-11h19M96 122h11l12-12h17"/>
+ <g fill="white"><circle cx="68" cy="31" r="3.3"/><circle cx="29" cy="107" r="3.3"/><circle cx="307" cy="44" r="3.3"/><circle cx="273" cy="119" r="3.3"/><circle cx="17" cy="51" r="2.2"/><circle cx="320" cy="90" r="2.2"/><circle cx="249" cy="26" r="2.4"/><circle cx="96" cy="122" r="2.4"/></g>
+ </g>
+ <g stroke="#422a63" stroke-width="2.1">
+ <g transform="translate(58 72)">
+  <rect x="-26" y="-17" width="52" height="35" rx="5" fill="#fffaff"/>
+  <path d="M-24 16-7-1M24 16 7-1" stroke="#9076ba"/>
+  <path d="M-25-14-3 2q3 2 6 0l22-16q-1-3-5-3h-40q-4 0-5 3Z" fill="#d9c5fa"/>
+ </g>
+ <g transform="translate(275 76)">
+  <path d="M-19-25H6l13 13V23q0 3-4 3h-31q-3 0-3-3Z" fill="#fff"/>
+  <path d="M6-25v13h13" fill="#cdb4f0"/>
+  <path d="M-11-6h20M-11 1H6m-17 7h10" stroke="#8a66bb" stroke-width="2.8"/>
+  <circle cx="16" cy="17" r="12" fill="#6c45a7"/>
+  <path class="validated" d="m10 17 4 4 8-9" stroke="white" stroke-width="3.2" pathLength="1"/>
+ </g>
+ <ellipse cx="168" cy="138" rx="37" ry="3" stroke="none" fill="#412769" opacity=".12"/>
+ <path d="M168 13Q146 30 120 31V67Q120 109 168 135Q216 109 216 67V31Q190 30 168 13Z" fill="#fcfaff" stroke-width="2.6"/>
+ <path d="M168 21Q149 34 127 37V67Q127 104 168 126Q209 104 209 67V37Q187 34 168 21Z" fill="url(#sst-armour)" stroke-width="1.6"/>
+ <path d="M168 22Q186 34 208 38V67Q208 102 168 125Z" fill="#482779" stroke="none" opacity=".27"/>
+ <path d="M132 57V42Q150 39 161 31" stroke="#f8eeff" opacity=".85"/>
+ <g class="shackle">
+  <path d="M155 79V58a13 13 0 0 1 26 0v10" stroke-width="10"/>
+  <path d="M155 79V58a13 13 0 0 1 26 0v10" stroke="#fff9ff" stroke-width="5.6"/>
+ </g>
+ <rect x="145" y="65" width="46" height="35" rx="6" fill="url(#sst-lock)" stroke-width="2.6"/>
+ <path d="M151 70h24" stroke="#fff5cc" stroke-width="3"/>
+ <path d="M166 84a5 5 0 1 1 4 0l1 7h-6Z" fill="#402958" stroke="none"/>
+ </g></svg></div>
+ <div class="course"><p class="code">DG4CRS</p><h3>Cyber Resilient Systems</h3><p class="level">New module · From 2027</p><p>Students will trace how HTTPS and secure messaging protect everyday communication, then analyse the security of a system they choose.</p></div></article><article class="module theme0">
+ <div class="art"><svg class="module-picture" viewBox="0 0 336 150" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round"><defs><linearGradient id="sst-metal" x2="1" y2="0"><stop offset="0.00" stop-color="#c3f8e9"/><stop offset="1.00" stop-color="#75cbbf"/></linearGradient><linearGradient id="sst-monitor" x2="0" y2="1"><stop offset="0.00" stop-color="#184553"/><stop offset="1.00" stop-color="#102f38"/></linearGradient></defs>
+ <path d="M23 107l42 23 70-33-44-17ZM182 108l60 24 73-24-66-22Z" fill="#87bfb1" opacity=".36" stroke="none"/>
+ <g stroke="#143f48" stroke-width="2.4">
+ <path d="M92 70H209M90 91h42l15 15h51" stroke="#237b78" stroke-width="3"/>
+ <path d="M98 51h38l15-15h48" stroke="#529b93" stroke-width="2" stroke-dasharray="3 6"/>
+ <g fill="#ffbf54"><rect class="outbound" x="113" y="64" width="16" height="12" rx="3"/><rect class="inbound" x="174" y="100" width="15" height="12" rx="3" fill="#f6ffff"/></g><g transform="translate(26 88)">
+   <path d="M0 0 27-14h70L70 0Z" fill="#e7fff7"/><path d="M70 0l27-14V9L70 23Z" fill="#438985"/>
+   <rect width="70" height="23" rx="4" fill="url(#sst-metal)"/>
+   <path d="M7 4h53" stroke="white" opacity=".7" stroke-width="1.6"/>
+   <path d="M10 12h18" stroke-width="4"/><circle cx="47" cy="12" r="3.2" fill="white"/>
+   <circle class="lamp lamp2" cx="59" cy="12" r="3.2" fill="#ffcc6b"/>
+   <path d="M77 4v7m5-10v7m5-10v7" stroke-width="1.45"/>
+  </g><g transform="translate(26 62)">
+   <path d="M0 0 27-14h70L70 0Z" fill="#e7fff7"/><path d="M70 0l27-14V9L70 23Z" fill="#438985"/>
+   <rect width="70" height="23" rx="4" fill="url(#sst-metal)"/>
+   <path d="M7 4h53" stroke="white" opacity=".7" stroke-width="1.6"/>
+   <path d="M10 12h18" stroke-width="4"/><circle cx="47" cy="12" r="3.2" fill="white"/>
+   <circle class="lamp lamp1" cx="59" cy="12" r="3.2" fill="#ffcc6b"/>
+   <path d="M77 4v7m5-10v7m5-10v7" stroke-width="1.45"/>
+  </g><g transform="translate(26 36)">
+   <path d="M0 0 27-14h70L70 0Z" fill="#e7fff7"/><path d="M70 0l27-14V9L70 23Z" fill="#438985"/>
+   <rect width="70" height="23" rx="4" fill="url(#sst-metal)"/>
+   <path d="M7 4h53" stroke="white" opacity=".7" stroke-width="1.6"/>
+   <path d="M10 12h18" stroke-width="4"/><circle cx="47" cy="12" r="3.2" fill="white"/>
+   <circle class="lamp lamp0" cx="59" cy="12" r="3.2" fill="#ffcc6b"/>
+   <path d="M77 4v7m5-10v7m5-10v7" stroke-width="1.45"/>
+  </g>
+ <path d="M237 95h25l3 19 16 4v4h-63v-4l16-4Z" fill="#96c7bf"/>
+ <rect x="188" y="27" width="123" height="78" rx="7" fill="#f6fffc"/>
+ <rect x="193" y="32" width="113" height="61" rx="3" fill="url(#sst-monitor)"/>
+ <path d="M244 99h10" stroke="#679391"/>
+ <path d="M201 48h97m-97 13h97m-97 13h97m-97 12h97m-79-42v42m20-42v42m20-42v42m20-42v42" stroke="#316069" stroke-width=".85"/>
+ <path d="M202 41h11" stroke="#ffce72" stroke-width="3"/><path d="M219 41h32" stroke="#73b2ac" stroke-width="2"/>
+ <path d="M201 77h10l6-16 6 16h9l8-25 7 25h10l4-10 5 10h10l6-20 6 20h10" stroke="#6dffcf" stroke-width="2.6" pathLength="1" class="scope-trace"/>
+ <path d="M213 130h74l8 6h-90Z" fill="#e1f7ef" stroke-width="1.8"/>
+ </g></svg></div>
+ <div class="course"><p class="code">DG2OPS</p><h3>Secure Networks and Operating Systems</h3><p class="level">Undergraduate · Years 2 and 3</p><p>I lead the Secure Networks component. Students analyse packet captures, investigate wireless threats and test how well their defences work.</p></div></article><article class="module theme2">
+ <div class="art"><svg class="module-picture" viewBox="0 0 336 150" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round"><defs><linearGradient id="sst-honey" x2="1" y2="0"><stop offset="0.00" stop-color="#f5af43"/><stop offset="0.33" stop-color="#ffdb7d"/><stop offset="0.67" stop-color="#ffc35c"/><stop offset="1.00" stop-color="#e99137"/></linearGradient></defs>
+ <g stroke="#583818" stroke-width="2.25">
+ <g stroke="#ac6422" stroke-width="2.5">
+  <path d="M85 53h19q6 0 6 6v12q0 5 6 5h18m68 0h21q6 0 6 6v12q0 5 6 5h16"/>
+  <path class="link-left" d="M85 53h19q6 0 6 6v12q0 5 6 5h18" stroke="#feab17" pathLength="1" stroke-width="4"/>
+  <path class="link-right" d="M202 76h21q6 0 6 6v12q0 5 6 5h16" stroke="#feab17" pathLength="1" stroke-width="4"/>
+  <g fill="#fff"><circle cx="86" cy="53" r="4"/><circle cx="251" cy="99" r="4"/></g>
+ </g>
+ <ellipse cx="168" cy="129" rx="45" ry="5" stroke="none" fill="#b97833" opacity=".16"/><g transform="translate(168 95)">
+  <path d="M-40 0v18a40 13 0 0 0 80 0V0" fill="url(#sst-honey)"/>
+  <path d="M-31 4v15" stroke="#fff0b8" stroke-width="4"/>
+  <ellipse rx="40" ry="13" fill="#ffe3a3"/>
+  <circle cx="28" cy="16" r="2.7" stroke-width="1.65" fill="#fff7df"/>
+ </g><g transform="translate(168 66)">
+  <path d="M-40 0v18a40 13 0 0 0 80 0V0" fill="url(#sst-honey)"/>
+  <path d="M-31 4v15" stroke="#fff0b8" stroke-width="4"/>
+  <ellipse rx="40" ry="13" fill="#ffe3a3"/>
+  <circle cx="28" cy="16" r="2.7" stroke-width="1.65" fill="#fff7df"/>
+ </g><g transform="translate(168 37)">
+  <path d="M-40 0v18a40 13 0 0 0 80 0V0" fill="url(#sst-honey)"/>
+  <path d="M-31 4v15" stroke="#fff0b8" stroke-width="4"/>
+  <ellipse rx="40" ry="13" fill="#ffe3a3"/>
+  <circle cx="28" cy="16" r="2.7" stroke-width="1.65" fill="#fff7df"/>
+ </g><ellipse cx="168" cy="37" rx="28" ry="7.2" stroke="#bc772b" stroke-width="1.5"/><g transform="translate(13 25)">
+  <rect x="2" y="4" width="72" height="70" rx="6" stroke="none" fill="#b97833" opacity=".16"/>
+  <rect width="72" height="70" rx="6" fill="#fffefa"/>
+  <path d="M0 19V6Q0 0 6 0h60q6 0 6 6v13Z" fill="#ffc556"/>
+  <rect class="matched m0" x="1" y="20" width="70" height="15" fill="#ffdb84" stroke="none"/>
+  <path d="M20 19v51M0 36h72M0 53h72" stroke="#96734e" stroke-width="1.4"/>
+  <path d="M10 10h29" stroke-width="3"/>
+  <path d="M28 28h29M28 45h21M28 62h32" stroke="#a3794e" stroke-width="2.8"/>
+  <path d="M8 28h4m-4 17h4m-4 17h4" stroke-width="3" stroke="#bf7725"/>
+ </g><g transform="translate(251 57)">
+  <rect x="2" y="4" width="72" height="70" rx="6" stroke="none" fill="#b97833" opacity=".16"/>
+  <rect width="72" height="70" rx="6" fill="#fffefa"/>
+  <path d="M0 19V6Q0 0 6 0h60q6 0 6 6v13Z" fill="#ef9652"/>
+  <rect class="matched m1" x="1" y="37" width="70" height="15" fill="#ffdb84" stroke="none"/>
+  <path d="M20 19v51M0 36h72M0 53h72" stroke="#96734e" stroke-width="1.4"/>
+  <path d="M10 10h29" stroke-width="3"/>
+  <path d="M28 28h29M28 45h21M28 62h32" stroke="#a3794e" stroke-width="2.8"/>
+  <path d="M8 28h4m-4 17h4m-4 17h4" stroke-width="3" stroke="#bf7725"/>
+ </g><circle cx="86" cy="53" r="3.7" fill="#f8b654"/><circle cx="250" cy="99" r="3.7" fill="#f8b654"/>
+ <path d="M163 63h10m-14 0h-9m36 0h-7" stroke-width="3" stroke="#fff4cf"/>
+ </g></svg></div>
+ <div class="course"><p class="code">DG4DAS</p><h3>Database Systems</h3><p class="level">Postgraduate</p><p>Students turn a real-world problem into an entity–relationship diagram, normalise the tables and write SQL queries to test their design.</p></div></article></div></div></section>
+ <section id="sst-labs" class="bound block" aria-labelledby="sst-lab-title">
+ <div class="sectionhead"><div><p class="small">Inside the labs</p><h2 id="sst-lab-title">Think like a security researcher</h2></div>
+ <label class="pause"><input type="checkbox" id="sst-still"><span>Pause animations</span></label></div>
+ <p class="intro-text"><span class="auto-note">Each lab cycles through <strong>Attack</strong>, <strong>Detect</strong> and <strong>Defend</strong>. Select any stage to start there.</span><span class="still-note">Choose a lab and select a stage to explore the evidence.</span></p>
+ <fieldset class="lessons"><legend class="only">Choose a lab</legend>
+ <input class="choose" type="radio" id="sst-pick0" name="sst-lab" aria-controls="sst-lab0" checked><label class="choice" for="sst-pick0">Network security</label><input class="choose" type="radio" id="sst-pick1" name="sst-lab" aria-controls="sst-lab1" ><label class="choice" for="sst-pick1">Wi-Fi security</label><input class="choose" type="radio" id="sst-pick2" name="sst-lab" aria-controls="sst-lab2" ><label class="choice" for="sst-pick2">Cryptography</label>
+ <div class="view theme0" id="sst-lab0">
+  <div class="lesson">
+   <div class="case"><h3>Why did the download stop at 68%?</h3><p>A student is downloading a dataset for class. At 10:42:03, the laptop receives a TCP reset that appears to come from the university server.</p>
+    <figure class="scene"><div class="graphic"><svg class="diagram" viewBox="0 0 600 286" aria-hidden="true" fill="none" stroke="#193744" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M24 210H576" stroke="#73999c" stroke-width="1.3" opacity=".6"/><use href="#sst-pc" transform="translate(94 142) scale(1.13)" color="#0d7973"/><use href="#sst-server" transform="translate(506 144) scale(1.09)" color="#0d7973"/><text x="95" y="248" text-anchor="middle" fill="#193744" stroke="none" style="font-size:23px">Student</text><text x="505" y="248" text-anchor="middle" fill="#193744" stroke="none" style="font-size:23px">Server</text><g class="phase phase0"><text x="300" y="57" text-anchor="middle" fill="#9c3829" stroke="none" style="font-size:26px">Unexpected TCP reset</text><path d="M155 142H265" stroke="#889eac" stroke-dasharray="5 9"/><path d="M335 142H447" stroke="#9c3829" stroke-dasharray="6 7" class="trace"/><g class="backpacket"><rect x="415" y="132" width="24" height="20" rx="4" fill="#de775e"/></g><g transform="translate(300 142)" stroke="#ab3e2f"><circle r="27" fill="#fff6f0"/><path d="M-9-9 9 9m0-18L-9 9" stroke-width="6"/></g><text x="300" y="248" text-anchor="middle" fill="#9c3829" stroke="none" style="font-size:22px">Stopped at 68%</text></g><g class="phase phase1"><text x="300" y="57" text-anchor="middle" fill="#634590" stroke="none" style="font-size:26px">Lab log confirms forgery</text><path d="M154 142H267" stroke="#634590" stroke-dasharray="6 7" class="trace"/><text x="105" y="82" text-anchor="middle" fill="#9c3829" stroke="none" style="font-size:21px">Reset received</text><use href="#sst-badge" transform="translate(213 142) scale(0.58)" color="#0d7973"/><path d="M335 142H447" stroke="#634590" stroke-dasharray="6 7" class="trace"/><text x="496" y="82" text-anchor="middle" fill="#634590" stroke="none" style="font-size:21px">No reset seen</text><use href="#sst-badge" transform="translate(388 142) scale(0.58)" color="#0d7973"/><g transform="translate(300 142)"><path d="m11 11 24 24" stroke="#26384f" stroke-width="12"/><path d="m14 14 21 21" stroke="#8c7cae" stroke-width="6"/>
+ <circle cx="-5" cy="-5" r="27" fill="#fff" stroke="#634891" stroke-width="5"/><path d="M-20-12h30m-30 8H5m-25 8h15" stroke="#8e7cb1"/></g><text x="300" y="248" text-anchor="middle" fill="#634590" stroke="none" style="font-size:22px">10:42:03</text></g><g class="phase phase2"><text x="300" y="57" text-anchor="middle" fill="#06615c" stroke="none" style="font-size:26px">Download complete</text><path d="M154 142H267" stroke="#06615c" stroke-dasharray="6 7" class="trace"/><g class="packet"><rect x="158" y="132" width="24" height="20" rx="4" fill="#06615c" stroke="white"/></g><path d="M335 142H447" stroke="#06615c" stroke-dasharray="6 7" class="trace"/><g class="packet2"><rect x="336" y="132" width="24" height="20" rx="4" fill="#08736B" stroke="white"/></g><use href="#sst-shield" transform="translate(300 142) scale(0.85)" color="#08736B"/><text x="300" y="248" text-anchor="middle" fill="#06615c" stroke="none" style="font-size:22px">100% verified</text></g></svg></div><figcaption aria-live="off"><span class="phase phase0"><strong>Attack</strong> · The student’s download stops at 68%.</span><span class="phase phase1"><strong>Detect</strong> · The simulator’s log identifies who sent the reset.</span><span class="phase phase2"><strong>Defend</strong> · The download reaches 100%. The matching checksum confirms the file is intact.</span></figcaption></figure>
+   </div>
+   <fieldset class="stages"><legend class="only">Choose the starting stage for the Network security lab</legend><label class="row row0"><input type="radio" name="sst-stage0" value="0" class="only" aria-label="Start from Attack" aria-describedby="sst-explanation-0-0" checked><span class="number" aria-hidden="true">1</span><span class="stage">Attack</span><span class="explain" id="sst-explanation-0-0">In this exercise, the lab simulator impersonates the server. Its forged TCP reset makes the laptop close the connection.</span></label><label class="row row1"><input type="radio" name="sst-stage0" value="1" class="only" aria-label="Start from Detect" aria-describedby="sst-explanation-0-1" ><span class="number" aria-hidden="true">2</span><span class="stage">Detect</span><span class="explain" id="sst-explanation-0-1">The laptop sees a reset missing from the server capture. The simulator’s log confirms it sent that reset on the same connection at 10:42:03.</span></label><label class="row row2"><input type="radio" name="sst-stage0" value="2" class="only" aria-label="Start from Defend" aria-describedby="sst-explanation-0-2" ><span class="number" aria-hidden="true">3</span><span class="stage">Defend</span><span class="explain" id="sst-explanation-0-2">The student reconnects over HTTPS, resumes the download and compares the file’s checksum with the one published by the university.</span></label></fieldset>
+  </div>
+  <div class="assignment"><span class="small">Student task</span><p>Explain why the missing packet alone would be inconclusive. Which entry in the lab log confirms the cause?</p></div>
+ </div><div class="view theme1" id="sst-lab1">
+  <div class="lesson">
+   <div class="case"><h3>Which network can you trust?</h3><p>Two access points advertise the same campus network. One signal is stronger. Does that tell us who operates it?</p>
+    <figure class="scene"><div class="graphic"><svg class="diagram" viewBox="0 0 600 286" aria-hidden="true" fill="none" stroke="#193744" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M24 210H576" stroke="#73999c" stroke-width="1.3" opacity=".6"/><use href="#sst-router" transform="translate(99 160) scale(1.12)" color="#0d7973"/><use href="#sst-router" transform="translate(501 160) scale(1.12)" color="#a85023"/><text x="95" y="248" text-anchor="middle" fill="#193744" stroke="none" style="font-size:23px">Network A</text><text x="505" y="248" text-anchor="middle" fill="#193744" stroke="none" style="font-size:23px">Network B</text><g class="phase phase0"><text x="300" y="57" text-anchor="middle" fill="#9c3829" stroke="none" style="font-size:26px">Campus Wi-Fi</text><path d="M151 115Q209 79 266 132" stroke="#9c3829" class="trace" stroke-dasharray="6 8"/><path d="M449 115Q391 79 334 132" stroke="#9c3829" class="trace" stroke-dasharray="6 8"/><use href="#sst-risk" transform="translate(300 142) scale(1)" color="#0d7973"/><text x="300" y="248" text-anchor="middle" fill="#9c3829" stroke="none" style="font-size:22px">Same name</text></g><g class="phase phase1"><text x="300" y="57" text-anchor="middle" fill="#634590" stroke="none" style="font-size:26px">Certificate check</text><path d="M449 115Q391 79 334 132" stroke="#634590" class="trace" stroke-dasharray="6 8"/><g transform="translate(300 142)" stroke="#ab3e2f"><circle r="27" fill="#fff6f0"/><path d="M-9-9 9 9m0-18L-9 9" stroke-width="6"/></g><text x="300" y="248" text-anchor="middle" fill="#634590" stroke="none" style="font-size:22px">Trust warning</text></g><g class="phase phase2"><text x="300" y="57" text-anchor="middle" fill="#06615c" stroke="none" style="font-size:26px">Campus Wi-Fi</text><path d="M151 115Q209 79 266 132" stroke="#06615c" class="trace" stroke-dasharray="6 8"/><use href="#sst-risk" transform="translate(508 78) scale(0.64)" color="#0d7973"/><use href="#sst-shield" transform="translate(300 142) scale(0.85)" color="#08736B"/><text x="300" y="248" text-anchor="middle" fill="#06615c" stroke="none" style="font-size:22px">Trusted profile</text></g></svg></div><figcaption aria-live="off"><span class="phase phase0"><strong>Attack</strong> · Signal strength measures reception. It cannot establish identity.</span><span class="phase phase1"><strong>Detect</strong> · Network B fails the certificate check in this example.</span><span class="phase phase2"><strong>Defend</strong> · The configured profile verifies Network A’s authentication server.</span></figcaption></figure>
+   </div>
+   <fieldset class="stages"><legend class="only">Choose the starting stage for the Wi-Fi security lab</legend><label class="row row0"><input type="radio" name="sst-stage1" value="0" class="only" aria-label="Start from Attack" aria-describedby="sst-explanation-1-0" checked><span class="number" aria-hidden="true">1</span><span class="stage">Attack</span><span class="explain" id="sst-explanation-1-0">A rogue access point can copy a familiar name. Legitimate campus access points often share a name too.</span></label><label class="row row1"><input type="radio" name="sst-stage1" value="1" class="only" aria-label="Start from Detect" aria-describedby="sst-explanation-1-1" ><span class="number" aria-hidden="true">2</span><span class="stage">Detect</span><span class="explain" id="sst-explanation-1-1">The device cannot verify the authentication server’s certificate on Network B. Stop before entering credentials.</span></label><label class="row row2"><input type="radio" name="sst-stage1" value="2" class="only" aria-label="Start from Defend" aria-describedby="sst-explanation-1-2" ><span class="number" aria-hidden="true">3</span><span class="stage">Defend</span><span class="explain" id="sst-explanation-1-2">Use the university’s official Wi-Fi profile and connect only when the expected server identity is verified.</span></label></fieldset>
+  </div>
+  <div class="assignment"><span class="small">Student task</span><p>Design a warning that tells a student what failed and how to check the university’s guidance.</p></div>
+ </div><div class="view theme2" id="sst-lab2">
+  <div class="lesson">
+   <div class="case"><h3>Did the message change?</h3><p>A lecturer digitally signs a room change announcement. Two copies arrive with different room numbers. Which one matches the signed announcement?</p>
+    <figure class="scene"><div class="graphic"><svg class="diagram" viewBox="0 0 600 286" aria-hidden="true" fill="none" stroke="#193744" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M24 210H576" stroke="#73999c" stroke-width="1.3" opacity=".6"/><use href="#sst-letter" transform="translate(95 141) scale(1.1)" color="#0d7973"/><use href="#sst-pc" transform="translate(504 142) scale(1.12)" color="#0d7973"/><text x="95" y="248" text-anchor="middle" fill="#193744" stroke="none" style="font-size:23px">Lecturer</text><text x="505" y="248" text-anchor="middle" fill="#193744" stroke="none" style="font-size:23px">Student</text><g class="phase phase0"><text x="300" y="57" text-anchor="middle" fill="#9c3829" stroke="none" style="font-size:26px">Room 12 → Room 21</text><path d="M154 142H267" stroke="#9c3829" stroke-dasharray="6 7" class="trace"/><g class="packet"><rect x="158" y="132" width="24" height="20" rx="4" fill="#9c3829" stroke="white"/></g><path d="M335 142H447" stroke="#9c3829" stroke-dasharray="6 7" class="trace"/><use href="#sst-risk" transform="translate(300 142) scale(1)" color="#0d7973"/><text x="300" y="248" text-anchor="middle" fill="#9c3829" stroke="none" style="font-size:22px">Text changed</text></g><g class="phase phase1"><text x="300" y="57" text-anchor="middle" fill="#634590" stroke="none" style="font-size:26px">Check the signature</text><path d="M154 142H267" stroke="#634590" stroke-dasharray="6 7" class="trace"/><g class="packet"><rect x="158" y="132" width="24" height="20" rx="4" fill="#634590" stroke="white"/></g><path d="M335 142H447" stroke="#634590" stroke-dasharray="6 7" class="trace"/><g transform="translate(300 142)" stroke="#ab3e2f"><circle r="27" fill="#fff6f0"/><path d="M-9-9 9 9m0-18L-9 9" stroke-width="6"/></g><text x="300" y="248" text-anchor="middle" fill="#634590" stroke="none" style="font-size:22px">Invalid copy</text></g><g class="phase phase2"><text x="300" y="57" text-anchor="middle" fill="#06615c" stroke="none" style="font-size:26px">Room 12 confirmed</text><path d="M154 142H267" stroke="#06615c" stroke-dasharray="6 7" class="trace"/><g class="packet"><rect x="158" y="132" width="24" height="20" rx="4" fill="#06615c" stroke="white"/></g><path d="M335 142H447" stroke="#06615c" stroke-dasharray="6 7" class="trace"/><g class="packet2"><rect x="336" y="132" width="24" height="20" rx="4" fill="#08736B" stroke="white"/></g><use href="#sst-shield" transform="translate(300 142) scale(0.85)" color="#08736B"/><text x="300" y="248" text-anchor="middle" fill="#06615c" stroke="none" style="font-size:22px">Verified copy</text></g></svg></div><figcaption aria-live="off"><span class="phase phase0"><strong>Attack</strong> · One copy says Room 12. The other says Room 21.</span><span class="phase phase1"><strong>Detect</strong> · The signature does not match the copy that says Room 21.</span><span class="phase phase2"><strong>Defend</strong> · Room 12 matches the signed announcement and the current timetable.</span></figcaption></figure>
+   </div>
+   <fieldset class="stages"><legend class="only">Choose the starting stage for the Cryptography lab</legend><label class="row row0"><input type="radio" name="sst-stage2" value="0" class="only" aria-label="Start from Attack" aria-describedby="sst-explanation-2-0" checked><span class="number" aria-hidden="true">1</span><span class="stage">Attack</span><span class="explain" id="sst-explanation-2-0">Someone changes the room number in a forwarded copy. Both versions still display the lecturer’s name.</span></label><label class="row row1"><input type="radio" name="sst-stage2" value="1" class="only" aria-label="Start from Detect" aria-describedby="sst-explanation-2-1" ><span class="number" aria-hidden="true">2</span><span class="stage">Detect</span><span class="explain" id="sst-explanation-2-1">Check each copy with the lecturer’s trusted public key. The signature on the altered copy fails verification.</span></label><label class="row row2"><input type="radio" name="sst-stage2" value="2" class="only" aria-label="Start from Defend" aria-describedby="sst-explanation-2-2" ><span class="number" aria-hidden="true">3</span><span class="stage">Defend</span><span class="explain" id="sst-explanation-2-2">Use the verified message, then confirm its date against the timetable. A genuine announcement can be out of date.</span></label></fieldset>
+  </div>
+  <div class="assignment"><span class="small">Student task</span><p>Explain what the signature establishes about the message and why it does not keep the room number secret.</p></div>
+ </div></fieldset>
+ </section>
+ </section>
 
 <section aria-labelledby="how" style="max-width: 1320px; margin: 0 auto; padding: 64px 32px; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 10px">
