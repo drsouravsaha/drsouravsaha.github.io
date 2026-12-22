@@ -6,7 +6,7 @@
 <title>Dr Sourav Saha | Assistant Professor (UK Lecturer) in Cyber Security, Aston University</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script src="site.js?v=2ee1e166aa" defer></script>
+<script src="site.js?v=3449c1146b" defer></script>
 <meta name="description" content="Dr Sourav Saha is an Assistant Professor (UK Lecturer) in Cyber Security at Aston University, Birmingham, UK, researching the security of AI agents, post-quantum cryptography and 5G/6G networks.">
 <meta name="author" content="Dr Sourav Saha">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -333,8 +333,22 @@ html{scroll-padding-top:88px}
 @keyframes projsweep{0%{left:-35%}60%,100%{left:120%}}
 @keyframes projdrift{to{background-position:280px 0}}
 @media (prefers-reduced-motion:reduce){.proj-fx::before,.proj-fx::after{animation:none}.proj-fx::after{display:none}}
-@media (max-width:900px){.glance-box{margin-top:0!important}}
 /* fx2:end */
+@media (min-width: 901px){
+  /* desktop hero: one shared grid, so "At a glance" always starts on the Education line and the photo on the title line */
+  .hero-grid{grid-template-rows:auto auto auto auto auto 1fr !important;row-gap:0 !important}
+  .hero-text,.hero-bio,.hero-photo{display:contents !important}
+  .hero-text > p,.hero-text > h1,.hero-bio > *{grid-column:1}
+  .hero-text > p{grid-row:1}
+  .hero-text > h1{grid-row:2;margin-top:22px !important}
+  .hero-bio > :nth-child(1){grid-row:3;margin-top:22px !important}
+  .hero-bio > :nth-child(2){grid-row:4;margin-top:16px !important}
+  .hero-bio > :nth-child(3){grid-row:5;margin-top:16px !important}
+  .hero-bio > :nth-child(4){grid-row:6;margin-top:16px !important;align-self:start}
+  .hero-img{grid-column:2;grid-row:1 / 5;align-self:start}
+  .glance-box{grid-column:2;grid-row:5 / 7;align-self:start;margin-top:16px !important}
+}
+
 
 /* responsive:end */
 </style>
@@ -459,7 +473,7 @@ html{scroll-padding-top:88px}
 </div>
 <div class="hero-photo" style="margin-top: 56px; display: flex; flex-direction: column; justify-content: flex-start; gap: 32px">
 <img class="hero-img" src="images/dr-sourav-saha-aston-university.jpg" alt="Dr Sourav Saha in front of the Aston University sign, Birmingham" style="display: block; width: 100%; aspect-ratio: 1338 / 900; object-fit: cover; border-radius: 16px; background: #E3EEEC; box-shadow: 0 1px 2px rgba(22,24,29,0.06), 0 12px 32px rgba(22,24,29,0.10)">
-<div class="glance-box" style="margin-top: 82.5px; display: flex; flex-direction: column; gap: 14px; padding-top: 14px; border-top: 1px solid #DDDBD3">
+<div class="glance-box" style="display: flex; flex-direction: column; gap: 14px; padding-top: 14px; border-top: 1px solid #DDDBD3">
 <span style="padding-top: 3px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #4A4F5A">At a glance</span>
 <div class="glance" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid #DDDBD3">
 <div class="glance-cell"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 600; line-height: 1; color: #0B5F63">1,320+</div><div style="font-size: 14px; color: #4A4F5A; margin-top: 6px">Citations</div></div><div class="glance-cell"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 600; line-height: 1; color: #0B5F63">13</div><div style="font-size: 14px; color: #4A4F5A; margin-top: 6px">h-index</div></div><a class="glance-cell" href="publications.html" style="text-decoration: none"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 600; line-height: 1; color: #0B5F63">18</div><div style="font-size: 14px; color: #4A4F5A; margin-top: 6px">Publications</div></a><a class="glance-cell" href="supervision.html" style="text-decoration: none"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 600; line-height: 1; color: #0B5F63">2</div><div style="font-size: 14px; color: #4A4F5A; margin-top: 6px">PhD researchers</div></a>

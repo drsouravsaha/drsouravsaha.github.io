@@ -211,19 +211,3 @@
 })();
 
 
-/* Home: line up the "At a glance" divider with the "Education" divider */
-(function(){
- var edu=document.querySelector('.edu-row'),box=document.querySelector('.glance-box');if(!edu||!box)return;
- var col=box.parentNode,base=parseFloat(getComputedStyle(col).marginTop)||0;
- function align(){
-  box.style.marginTop='';col.style.marginTop='';col.style.justifyContent='';
-  var e=edu.getBoundingClientRect(),g=box.getBoundingClientRect();
-  if(g.left<e.right-10)return;
-  col.style.justifyContent='flex-start';
-  g=box.getBoundingClientRect();var d=e.top-g.top;
-  if(d>=0){if(d<400)box.style.marginTop=d+'px'}
-  else{col.style.marginTop=Math.max(0,base+d)+'px'}
- }
- align();addEventListener('resize',align);addEventListener('load',align);
- if(document.fonts&&document.fonts.ready)document.fonts.ready.then(align);
-})();
