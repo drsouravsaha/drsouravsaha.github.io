@@ -255,7 +255,7 @@
     const auto = find('.auto-option input');
     const live = find('.step-status');
     const keys = panels.map(p => p.id.replace('ssr-case-', ''));
-    const durations = {ask:7,compare:9,noise:10,estimate:9,verify:11,imposter:9,replay:9,tamper:9,access:10,safe:9};
+    const durations = {ask:7,compare:9,noise:10,estimate:9,future:11,protect:11,verify:11,imposter:9,replay:9,tamper:9,access:10,safe:9};
     let index = 0, visible = false, frame = null, start = 0, elapsed = 0;
     const key = () => keys[index];
     const fade = (selector, value) => { find(selector).style.opacity = value; };
@@ -275,7 +275,23 @@
           fade('#ssr-sampled-noise',ramp(t,.16,.1));
           fade('#ssr-private-estimate',ramp(t,.39,.1));
           break;
-        case 'estimate': travel('#ssr-inbound','#ssr-result-letter',x); break;
+        case 'estimate':
+          travel('#ssr-inbound','#ssr-result-letter',still ? .78 : x);
+          travel('#ssr-copy-route','#ssr-copied-letter',ramp(t,.33,.28));
+          fade('#ssr-copied-letter',ramp(t,.31,.055));
+          fade('#ssr-recorded',ramp(t,.56,.1));
+          break;
+        case 'future': {
+          const exposed = ramp(t,.36,.12);
+          find('#ssr-future-orbit').setAttribute('transform','rotate('+(still ? 0 : t*180)+')');
+          fade('#ssr-stored-message',1-exposed);
+          fade('#ssr-possible-exposure',exposed);
+          break;
+        }
+        case 'protect':
+          travel('#ssr-protected-route','#ssr-protected-letter',x);
+          fade('#ssr-received',ramp(t,.53,.11));
+          break;
         case 'verify':
           travel('#ssr-proof-a','#ssr-signed-a',x);
           travel('#ssr-proof-b','#ssr-signed-b',x);
@@ -362,10 +378,24 @@
     document.addEventListener('visibilitychange',update);
     function followLink() {
       if (location.hash==='#'+section.id) select(0);
+      else if (section.id==='example' && location.hash==='#quantum-risk') {
+        select(keys.indexOf('estimate'));
+        section.scrollIntoView();
+      }
       else if (modes.length && ['#ssr-case-access','#ssr-case-tamper'].includes(location.hash)) {
         select(keys.indexOf(location.hash.split('-').pop()));
         section.scrollIntoView();
       }
+    }
+    const jump = find('.risk-link');
+    if (jump) {
+      jump.addEventListener('click',event=>{
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        select(keys.indexOf('estimate'));
+        section.scrollIntoView();
+        steps[index].focus({preventScroll:true});
+      });
     }
     select(0);
     followLink();

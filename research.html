@@ -6,7 +6,7 @@
 <title>Research | Dr Sourav Saha, Cyber Security, Aston University</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script src="site.js?v=750c39086e" defer></script>
+<script src="site.js?v=b49875d2fa" defer></script>
 <meta name="description" content="Research of Dr Sourav Saha: security of AI agents, agent-to-agent (A2A) authentication, differential privacy, post-quantum cryptography, 5G/6G and zero trust, with illustrated examples and the Horizon Europe project AICYROS.">
 <meta name="author" content="Dr Sourav Saha">
 <meta name="google-site-verification" content="Vnj4XeghNm4XC9XKbn9fBJT3zmEU0nPe27c9fgL9aj4">
@@ -845,6 +845,24 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
  */
+#saha-research [data-stage="future"] .future, #saha-research [data-stage="protect"] .protect {display:inline;}
+#saha-research .agent-scene .estimate-number {font-size:53px;}
+#saha-research #example .risk-link {display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;font-weight:600;color:#812582;margin-top:10px;}
+#saha-research #ssr-case-estimate .research-label, #saha-research #ssr-case-future .research-label {color:#942d24;}
+#saha-research #ssr-case-protect .research-label {color:#79257D;}
+#saha-research .privacy-takeaway {margin:3px 0 16px;}
+#saha-research .a2a-figure details+details {margin-top:0;border-top:none;}
+#saha-research #example .steps button:nth-child(5) {flex-grow:1.3;}
+#saha-research #example .steps button:nth-child(6) {flex-grow:1.1;}
+#saha-research #example .steps button:is(:nth-child(4),:nth-child(5))[aria-pressed="true"] {color:#9C3027;border-color:#CF9F98;}
+#saha-research #example .steps.timed button:is(:nth-child(4),:nth-child(5))[aria-pressed="true"]::after {background:#9C3027;}
+@media(max-width:760px) {
+#saha-research #example .steps {grid-template-columns:.94fr 1.22fr 1fr;}
+#saha-research #example .risk-link {margin-top:0;font-size:14px;}
+}
+@media(max-width:380px) {
+#saha-research #example .steps {grid-template-columns:.95fr 1.22fr .97fr;}
+}
 #saha-research .research-intro { border-top: 1px solid var(--line); }
 @media (pointer: coarse) {
 #saha-research .research-jumps a { display: inline-block; padding: 10px 0; }
@@ -1168,21 +1186,7 @@ html{scroll-padding-top:88px}
       <div class="a2a-picture">
         <svg class="agent-scene exchange" viewBox="0 0 800 402" aria-hidden="true" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round" fill="none">
   <defs>
-    <g id="ssr-agent-c" style="--lights:#FFB49F">
-        <use href="#ssr-a2a-antenna"/>
-        <use href="#ssr-a2a-terminal"/>
-        <path d="M-61-36Q-64-77-3-79Q51-80 65-41L48-48Q7-61-34-46Z" fill="#485369" stroke="#273249" stroke-width="3"/>
-        <path d="m-14-67 15 3 17-4" stroke="#FF9078" stroke-width="4"/>
-        <path d="M-39-32q38-22 87-6l4 10-43 2-46-1Z" fill="#15273E"/>
-        <path d="m-25-34 26 11m18 0 26-11" stroke="#FF9E86" stroke-width="6"/>
-        <path d="M0-1h23" stroke="#102238" stroke-width="10"/>
-        <path d="M4 2Q12-4 19 2" stroke="#FFB49F" stroke-width="3"/>
-        <g fill="white" stroke="currentColor" stroke-width="3.5">
-          <rect x="-20" y="45" width="40" height="38" rx="7" fill="#FFF1E7"/>
-          <path d="M7 56a11 11 0 1 0 0 16" stroke-width="4"/>
-        </g>
-      </g>
-
+    
     <g id="ssr-refused">
       <circle r="21" fill="#A33128" stroke="#FFF" stroke-width="3"/>
       <path d="m-8-8 16 16m-16 0 16-16" stroke="#FFF" stroke-width="5"/>
@@ -1340,11 +1344,11 @@ html{scroll-padding-top:88px}
 </section>
 
 <section class="worked-example" id="example" aria-labelledby="ssr-case-title-1" data-era="classical">
-  <div class="example-heading">
+  <div class="example-heading" id="quantum-risk">
     <p class="research-label">Illustrative example 2 · <span class="phrase">Differential privacy</span></p>
     <div class="example-title-row">
       <h2 id="ssr-case-title-1">Can a headcount reveal who is free?</h2>
-      
+      <a class="risk-link" href="#quantum-risk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(35 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-35 12 12)"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>See the quantum threat</a>
     </div>
     
   </div>
@@ -1353,6 +1357,21 @@ html{scroll-padding-top:88px}
       <div class="a2a-picture">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 402" class="agent-scene" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round" fill="none">
   <defs>
+    <g id="ssr-agent-c" style="--lights:#FFB49F">
+        <use href="#ssr-a2a-antenna"/>
+        <use href="#ssr-a2a-terminal"/>
+        <path d="M-61-36Q-64-77-3-79Q51-80 65-41L48-48Q7-61-34-46Z" fill="#485369" stroke="#273249" stroke-width="3"/>
+        <path d="m-14-67 15 3 17-4" stroke="#FF9078" stroke-width="4"/>
+        <path d="M-39-32q38-22 87-6l4 10-43 2-46-1Z" fill="#15273E"/>
+        <path d="m-25-34 26 11m18 0 26-11" stroke="#FF9E86" stroke-width="6"/>
+        <path d="M0-1h23" stroke="#102238" stroke-width="10"/>
+        <path d="M4 2Q12-4 19 2" stroke="#FFB49F" stroke-width="3"/>
+        <g fill="white" stroke="currentColor" stroke-width="3.5">
+          <rect x="-20" y="45" width="40" height="38" rx="7" fill="#FFF1E7"/>
+          <path d="M7 56a11 11 0 1 0 0 16" stroke-width="4"/>
+        </g>
+      </g>
+
     <linearGradient id="ssr-office-sky" x2="0" y2="1">
       <stop stop-color="#E9F4FB"/><stop offset=".87" stop-color="#FDFDF7"/>
     </linearGradient>
@@ -1549,21 +1568,74 @@ html{scroll-padding-top:88px}
         <text id="ssr-private-estimate" x="517" y="264" fill="#0A605E">24</text>
       </g>
     </g>
+    <defs>
+      <g id="ssr-sealed-letter">
+        <use href="#ssr-a2a-letter"/>
+        <circle cx="26" cy="16" r="20" fill="white" stroke="currentColor" stroke-width="2.5"/>
+        <use href="#ssr-mini-lock" transform="translate(26 16) scale(.71)"/>
+      </g>
+      <g id="ssr-observer" color="#A33128">
+        <use href="#ssr-agent-c" transform="translate(333 87) scale(.59)"/>
+        </g>
+    </defs>
     <g class="scene estimate">
-      <path d="M308 42h184q19 0 19 19v70q0 21-19 21H308q-19 0-19-21V61q0-19 19-19Z" stroke="#0A6F68" stroke-width="3.4" fill="#F9FFFE"/>
-      <text x="400" y="101" class="large-estimate" fill="#085F5E">≈ 24</text>
-      <text x="400" y="134" fill="#153B49">available</text>
-      <path id="ssr-inbound" d="M568 185Q400 247 232 185" stroke="#096F69" stroke-width="3.8" stroke-dasharray="8 9"/>
-      <path d="m250 174-20 10 10 21" stroke="#07625E" stroke-width="4.5"/>
-      <use id="ssr-result-letter" href="#ssr-a2a-letter" transform="translate(400 216)" color="#0B766E"/>
-      <g transform="translate(590 101)">
-        <circle r="23" fill="#FFF" stroke="#08746D" stroke-width="3.5"/>
-        <use href="#ssr-mini-lock" color="#0A625F" transform="scale(.78)"/>
+      <use href="#ssr-observer"/>
+      <text x="471" y="45" fill="#982C22" class="c-label">Agent C</text>
+      <path id="ssr-inbound" d="M568 193Q400 253 232 193" stroke="#096F69" stroke-width="3.8" stroke-dasharray="8 9"/>
+      <path d="m250 182-20 10 10 21" stroke="#07625E" stroke-width="4.5"/>
+      <path id="ssr-copy-route" d="M400 223Q487 193 469 110" stroke="#A33128" stroke-width="3.2" stroke-dasharray="6 8"/>
+      <g id="ssr-result-letter" transform="translate(305 213)" color="#0B766E"><use href="#ssr-sealed-letter"/></g>
+      <g id="ssr-copied-letter" transform="translate(469 110)" color="#A33128"><use href="#ssr-sealed-letter"/></g>
+      <g id="ssr-recorded">
+        <rect x="269" y="282" width="262" height="53" rx="25" stroke="#A33128" stroke-width="2.6" fill="#FFF5F2"/>
+        <text x="400" y="317" fill="#972F25">Copy saved</text>
       </g>
     </g>
-  </g>
-
-</svg>
+    <g class="scene future">
+      <use href="#ssr-observer"/>
+      <text x="471" y="45" fill="#982C22" class="c-label">Agent C</text>
+      <g transform="translate(471 118)" stroke="#842689" stroke-width="2.8">
+        <g id="ssr-future-orbit">
+          <ellipse rx="59" ry="23" transform="rotate(35)"/>
+          <ellipse rx="59" ry="23" transform="rotate(-35)"/>
+          <circle r="6" cx="48" cy="34" fill="#842689"/>
+          <circle r="6" cx="-48" cy="34" fill="#842689"/>
+        </g>
+        <circle r="10" fill="#842689"/>
+      </g>
+      <g id="ssr-stored-message" transform="translate(400 228) scale(1.4)" color="#992E25"><use href="#ssr-sealed-letter"/></g>
+      <g id="ssr-possible-exposure">
+        <rect x="284" y="186" width="232" height="88" rx="18" fill="#FFF7F2" stroke="#9B342B" stroke-width="3"/>
+        <g transform="translate(330 231)" stroke="#9B342B" stroke-width="5">
+          <path d="M-13-5v-10a13 13 0 0 1 26 0"/>
+          <rect x="-19" y="-5" width="38" height="28" rx="5" fill="#9B342B"/>
+          <path d="M0 5v8" stroke="white"/>
+        </g>
+        <text x="430" y="248" class="estimate-number" fill="#9B342B">≈ 24</text>
+      </g>
+      <text x="400" y="316" fill="#942F27">Possible exposure</text>
+    </g>
+    <g class="scene protect" color="#842689">
+      <text x="400" y="56" class="equation" fill="currentColor">ML-KEM</text>
+      <g transform="translate(400 146)">
+        <g stroke="currentColor" stroke-width="2.7" opacity=".6">
+          <ellipse rx="126" ry="37" transform="rotate(24)"/>
+          <ellipse rx="126" ry="37" transform="rotate(-24)"/>
+        </g>
+        <path d="M0-63Q23-45 55-40V-7Q55 40 0 66Q-55 40-55-7V-40Q-23-45 0-63Z" fill="white" stroke="currentColor" stroke-width="3"/>
+        <path d="M0-51Q21-36 45-32V-7Q45 32 0 55Q-45 32-45-7V-32Q-21-36 0-51Z" fill="url(#ssr-shield-quantum)"/>
+        <use href="#ssr-mini-lock" color="white" transform="scale(1.48)"/>
+        <path d="M0 4v9" stroke="currentColor" stroke-width="4.5"/>
+      </g>
+      <path id="ssr-protected-route" d="M567 199Q400 299 233 199" stroke="#096F69" stroke-width="3.6" stroke-dasharray="8 9"/>
+      <path d="m255 193-22 6 5 22" stroke="#07625E" stroke-width="4.5"/>
+      <g id="ssr-protected-letter" transform="translate(400 249)" color="#096F69"><use href="#ssr-sealed-letter"/></g>
+      <g id="ssr-received">
+        <use href="#ssr-left-verified" x="207" y="100"/>
+        <text x="400" y="328" fill="#075F5C">A receives ≈ 24</text>
+      </g>
+    </g>
+</g></svg>
       </div>
       <div class="a2a-story">
         <div class="explanation" id="ssr-case-ask">
@@ -1582,9 +1654,19 @@ html{scroll-padding-top:88px}
           <p>Agent B counts each person at most once and adds carefully chosen random noise before replying. In this example the count is <strong>26</strong> and the noise happens to be <strong>−2</strong>. Both stay inside Organisation B.</p>
         </div>
         <div class="explanation" id="ssr-case-estimate">
-          <p class="research-label">04 &nbsp;·&nbsp; Private estimate</p>
-          <h3>“About 24 people are free.”</h3>
-          <p>Agent A receives only the estimate. The same answer could arise whether Sam is free or busy. Each new release uses some of B’s privacy budget, limiting what repeated questions can reveal.</p>
+          <p class="research-label">04 &nbsp;·&nbsp; Harvest now, decrypt later</p>
+          <h3>Agent C records the encrypted reply</h3>
+          <p>Agent B sends the estimate, <strong>about 24</strong>, to Agent A over an encrypted channel. Agent C saves a copy of the encrypted exchange. C cannot read it today. The goal is to decrypt it later.</p>
+        </div>
+        <div class="explanation" id="ssr-case-future">
+          <p class="research-label">05 &nbsp;·&nbsp; Future quantum threat</p>
+          <h3>What could Agent C learn later?</h3>
+          <p>If the channel used a vulnerable classical key exchange, a sufficiently powerful future quantum computer might let C read the recorded reply. C would see <strong>about 24</strong>. B never sent the exact count or Sam’s calendar.</p>
+        </div>
+        <div class="explanation" id="ssr-case-protect">
+          <p class="research-label">06 &nbsp;·&nbsp; Post-quantum protection</p>
+          <h3>How can A and B protect the reply today?</h3>
+          <p>Before sending the estimate, the agents can use <strong>ML-KEM</strong> in an authenticated channel to establish a shared secret for encryption. This helps protect new exchanges against future quantum attacks. A later upgrade cannot protect copies C already saved.</p>
         </div>
       </div>
     </div>
@@ -1593,7 +1675,9 @@ html{scroll-padding-top:88px}
         <button type="button" aria-controls="ssr-case-ask" aria-pressed="true"><span>1</span> Request</button>
         <button type="button" aria-controls="ssr-case-compare" aria-pressed="false"><span>2</span> Risk</button>
         <button type="button" aria-controls="ssr-case-noise" aria-pressed="false"><span>3</span> Noise</button>
-        <button type="button" aria-controls="ssr-case-estimate" aria-pressed="false"><span>4</span> Reply</button>
+        <button type="button" aria-controls="ssr-case-estimate" aria-pressed="false"><span>4</span> Record</button>
+        <button type="button" aria-controls="ssr-case-future" aria-pressed="false"><span>5</span> Quantum risk</button>
+        <button type="button" aria-controls="ssr-case-protect" aria-pressed="false"><span>6</span> Protection</button>
       </div>
       <label class="auto-option">
         <input type="checkbox" role="switch" aria-label="Auto-advance Differential privacy" checked>
@@ -1601,11 +1685,18 @@ html{scroll-padding-top:88px}
       </label>
       <span class="visually-hidden step-status" role="status" aria-atomic="true"></span>
     </div>
-    <figcaption><details>
+    <figcaption><p class="privacy-takeaway"><strong>Differential privacy</strong> limits what the estimate reveals about Sam, even if someone reads it later. <strong>Post-quantum key establishment</strong> helps keep the estimate confidential while the agents share it.</p>
+    <details>
       <summary>Why does adding noise protect Sam?</summary>
-      <p>Adding or removing one person can change this count by at most one. In this illustration, B samples integer noise from a discrete Laplace distribution calibrated to that sensitivity and a privacy budget of ε = 0.5 for one release. The noise can be positive, negative or zero.</p>
+      <p>Adding or removing one person can change this count by at most one. In this illustration, B samples integer noise from a discrete Laplace distribution calibrated to that sensitivity and a privacy budget of ε = 0.5 for one release. The noise can be positive, negative or zero. Each fresh release consumes part of B’s privacy budget, limiting what repeated queries reveal.</p>
       <p>For any possible result, its probability with Sam included is at most e<sup>0.5</sup> (about 1.65) times its probability without Sam, and vice versa. This limits how much the result can reveal about Sam. The two exact counts above illustrate the risk. B never sends them in the private exchange.</p>
       <a href="https://csrc.nist.gov/pubs/sp/800/226/final">Evaluating differential privacy · NIST SP 800-226 ↗</a>
+    </details>
+    <details>
+      <summary>Why protect today’s messages against a future threat?</summary>
+      <p>Agent C can save encrypted traffic for years. If a future quantum computer puts the original key exchange at risk, switching to a new one then will be too late for that recording.</p>
+      <p>ML-KEM is a standardised way to establish a shared secret. A secure protocol uses that secret to derive encryption keys and separately verifies the agents’ identities. Differential privacy still matters because the intended recipient can read the result.</p>
+      <a href="https://csrc.nist.gov/pubs/fips/203/final">ML-KEM standard · NIST FIPS 203 ↗</a>
     </details></figcaption>
   </figure>
 </section>
