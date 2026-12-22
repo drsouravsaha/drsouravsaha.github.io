@@ -985,8 +985,8 @@ html{scroll-padding-top:88px}
     <p>Two AI agents from different organisations need to work together. How can they verify who is asking, decide what to share and protect the people behind the data?</p>
     <p>My research explores differential privacy and agent-to-agent (A2A) security in 5G and 6G networks. I study how agents authenticate each other and enforce access rules in classical and post-quantum settings.</p>
     <div class="research-jumps">
-      <a href="#example">1 · Differential privacy <span aria-hidden="true">↓</span></a>
-      <a href="#example-2">2 · A2A security <span aria-hidden="true">↓</span></a>
+      <a href="#example-2">1 · A2A security <span aria-hidden="true">↓</span></a>
+      <a href="#example">2 · Differential privacy <span aria-hidden="true">↓</span></a>
     </div>
   </div>
   <figure id="ssr-map" class="layer-figure" aria-labelledby="ssr-map-title">
@@ -1151,9 +1151,197 @@ html{scroll-padding-top:88px}
 </section>
 
 
+<section class="worked-example" id="example-2" aria-labelledby="ssr-case-title-2" data-era="classical">
+  <div class="example-heading">
+    <p class="research-label">Illustrative example 1 · <span class="phrase">A2A security</span></p>
+    <div class="example-title-row">
+      <h2 id="ssr-case-title-2">Can Agent B tell A and C apart?</h2>
+      <div class="methods" role="group" aria-label="Compare authentication methods" hidden>
+          <button type="button" aria-pressed="true" data-mode="classical">Classical</button>
+          <button type="button" aria-pressed="false" data-mode="quantum">Post-quantum</button>
+        </div>
+    </div>
+    <p class="context">Agent A can view a task shared by two organisations. Can Agent C impersonate A or change the request?</p>
+  </div>
+  <figure class="a2a-figure" aria-labelledby="ssr-case-title-2">
+    <div class="a2a-layout" data-stage="verify">
+      <div class="a2a-picture">
+        <svg class="agent-scene exchange" viewBox="0 0 800 402" aria-hidden="true" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <defs>
+    <g id="ssr-agent-c" style="--lights:#FFB49F">
+        <use href="#ssr-a2a-antenna"/>
+        <use href="#ssr-a2a-terminal"/>
+        <path d="M-61-36Q-64-77-3-79Q51-80 65-41L48-48Q7-61-34-46Z" fill="#485369" stroke="#273249" stroke-width="3"/>
+        <path d="m-14-67 15 3 17-4" stroke="#FF9078" stroke-width="4"/>
+        <path d="M-39-32q38-22 87-6l4 10-43 2-46-1Z" fill="#15273E"/>
+        <path d="m-25-34 26 11m18 0 26-11" stroke="#FF9E86" stroke-width="6"/>
+        <path d="M0-1h23" stroke="#102238" stroke-width="10"/>
+        <path d="M4 2Q12-4 19 2" stroke="#FFB49F" stroke-width="3"/>
+        <g fill="white" stroke="currentColor" stroke-width="3.5">
+          <rect x="-20" y="45" width="40" height="38" rx="7" fill="#FFF1E7"/>
+          <path d="M7 56a11 11 0 1 0 0 16" stroke-width="4"/>
+        </g>
+      </g>
+
+    <g id="ssr-refused">
+      <circle r="21" fill="#A33128" stroke="#FFF" stroke-width="3"/>
+      <path d="m-8-8 16 16m-16 0 16-16" stroke="#FFF" stroke-width="5"/>
+    </g>
+    <g id="ssr-deny-shield" stroke="#9D3025" stroke-width="3">
+      <path d="M0-51Q22-37 44-35V-8Q44 31 0 54Q-44 31-44-8V-35Q-22-37 0-51Z" fill="white"/>
+      <path d="M0-41Q17-30 35-27V-6Q35 25 0 44Q-35 25-35-6V-27Q-18-30 0-41Z" fill="#A33128"/>
+      <path d="m-13-16 26 26m-26 0 26-26" stroke="white" stroke-width="7"/>
+    </g>
+  </defs>
+  <use href="#ssr-partner-offices"/>
+  <g class="role-names">
+    <text x="139" y="351" fill="#722079">Agent A</text>
+    <text x="661" y="351" fill="#06615F">Agent B</text>
+    <text class="org" x="139" y="381" fill="#38435D">Organisation A</text>
+    <text class="org" x="661" y="381" fill="#38435D">Organisation B</text>
+  </g>
+  <g class="era-mark" transform="translate(400 357)">
+    <rect x="-102" y="-23" width="204" height="47" rx="23" fill="white" stroke="currentColor" stroke-width="2.4"/>
+    <use href="#ssr-proof-seal" transform="translate(-68 -3) scale(.72)"/>
+    <text class="signature-label" x="14" y="9" fill="currentColor">Ed25519</text>
+  </g>
+  <g class="scene verify">
+    <g stroke="currentColor" stroke-width="3.4">
+      <path id="ssr-proof-a" d="M226 125 Q400-18 574 125" stroke-dasharray="7 9"/>
+      <path d="m553 124 22 2-7-21" stroke-width="4.5"/>
+      <path id="ssr-proof-b" d="M574 177 Q400 307 226 177" stroke-dasharray="7 9"/>
+      <path d="m248 178-22-2 7 21" stroke-width="4.5"/>
+    </g>
+    <use href="#ssr-proof-seal" id="ssr-signed-a" transform="translate(400 54)" color="#972D9B"/>
+    <use href="#ssr-proof-seal" id="ssr-signed-b" transform="translate(400 242)" color="#087873"/>
+    <g transform="translate(400 148)">
+      <g class="orbit" stroke="currentColor" opacity=".68" stroke-width="2.5">
+        <ellipse rx="117" ry="36" transform="rotate(26)"/><ellipse rx="117" ry="36" transform="rotate(-26)"/>
+      </g>
+      <path d="M0-57Q23-42 51-38V-7Q51 36 0 60Q-51 36-51-7V-38Q-22-42 0-57Z" fill="#fff" stroke="currentColor" stroke-width="3.4"/>
+      <path d="M0-46Q21-34 41-30V-7Q41 29 0 49Q-41 29-41-7V-30Q-20-34 0-46Z" fill="currentColor"/>
+      <path id="ssr-verified-tick" d="m-21-1 15 16 29-33" stroke="white" stroke-width="8" pathLength="1"/>
+    </g>
+    <g id="ssr-both-checked">
+      <use href="#ssr-left-verified" x="207" y="100"/><use href="#ssr-left-verified" x="593" y="100"/>
+      <text x="400" y="304" fill="currentColor">Both verified</text>
+    </g>
+  </g>
+  <g class="adversary" color="#A33128">
+    <use href="#ssr-agent-c" transform="translate(379 78) scale(.57)"/>
+    <text x="510" y="57" fill="currentColor" class="c-label">Agent C</text>
+  </g>
+  <g class="interception" color="#A33128">
+    <path id="ssr-c-route" d="M393 150 Q419 184 457 199" stroke="currentColor" stroke-width="3.5" stroke-dasharray="6 8"/>
+    <g id="ssr-c-message" transform="translate(445 192)">
+      <use href="#ssr-a2a-letter"/>
+      <use class="old-seal" href="#ssr-proof-seal" color="#076357" x="28" y="15"/>
+    </g>
+    <use href="#ssr-deny-shield" id="ssr-blocked" x="531" y="198"/>
+  </g>
+  <g class="scene imposter" color="#992E25">
+    <path d="M201 23H314q13 0 13 13v34q0 13-13 13H205q-16 0-16-13V36q0-13 12-13Z" fill="#FFF7F2" stroke="currentColor" stroke-width="3"/>
+    <path d="m307 82 24 15-8-18" fill="#FFF7F2" stroke="currentColor" stroke-width="3"/>
+    <text x="258" y="64" fill="currentColor">“I’m A”</text>
+    <path d="M226 197H365" stroke="#8A298C" stroke-width="3.5" stroke-dasharray="6 8"/>
+    <text x="400" y="301" fill="currentColor" class="verdict">False identity</text>
+  </g>
+  <g class="scene replay" color="#992E25">
+    <g transform="translate(285 140)" stroke="currentColor" stroke-width="4">
+      <circle r="36" fill="#fff5ef" stroke-width="3"/>
+      <path d="M-21-9a23 23 0 1 1 2 22M-21-9l-3-14m3 14 13-5M0-13V0L11 6"/>
+    </g>
+    <text x="295" y="219" fill="currentColor">Old copy</text>
+    <text x="400" y="301" fill="currentColor" class="verdict">Replay rejected</text>
+  </g>
+  <g class="scene tamper" color="#992E25">
+    <path d="M228 180H385" stroke="#872484" stroke-width="3" stroke-dasharray="6 7"/>
+    <text x="285" y="158" fill="#7D247C">View</text>
+    <path d="m373 159-22 42h17l-6 31 33-48h-19l10-25Z" fill="currentColor" stroke="#FFF" stroke-width="3"/>
+    <text x="412" y="257" fill="currentColor">Cancel</text>
+    <text x="400" y="301" fill="currentColor" class="verdict">Change blocked</text>
+  </g>
+  <g class="scene access">
+    <path d="M323 77Q258 72 209 114m5-19-7 20 20-1" stroke="#9D3025" stroke-width="4" stroke-dasharray="7 6"/>
+    <use href="#ssr-left-verified" x="183" y="134"/>
+    <rect x="266" y="169" width="268" height="99" rx="13" fill="white" stroke="#30415C" stroke-width="3"/>
+    <path d="M277 218H523" stroke="#C7D3DF" stroke-width="2"/>
+    <g text-anchor="start"><text x="287" y="204" fill="#085B58">View</text><text x="287" y="254" fill="#963126">Cancel</text></g>
+    <use href="#ssr-left-verified" x="498" y="194"/>
+    <g id="ssr-denied"><use href="#ssr-refused" x="498" y="243"/><text x="400" y="306" fill="#963126">Cancel denied</text></g>
+  </g>
+  <g class="scene safe" color="#096962">
+    <use href="#ssr-left-verified" x="207" y="100"/><use href="#ssr-left-verified" x="593" y="100"/>
+    <rect x="266" y="53" width="268" height="117" rx="18" fill="white" stroke="currentColor" stroke-width="3"/>
+    <text x="400" y="98" fill="#233955">Task 42</text>
+    <text x="400" y="145" fill="currentColor" class="equation">In progress</text>
+    <path id="ssr-status-route" d="M567 192Q400 272 233 192" stroke="currentColor" stroke-width="3.4" stroke-dasharray="8 9"/>
+    <path d="m253 182-21 10 6 21" stroke="currentColor" stroke-width="4"/>
+    <g id="ssr-status-letter" transform="translate(400 232)"><use href="#ssr-a2a-letter"/><use href="#ssr-mini-lock" transform="translate(28 16) scale(.8)"/></g>
+    <text x="400" y="301" fill="currentColor">Status only</text>
+  </g>
+</svg>
+
+      </div>
+      <div class="a2a-story">
+        <div class="explanation" id="ssr-case-verify">
+          <p class="research-label">01 &nbsp;·&nbsp; Mutual authentication</p>
+          <h3>“What’s the status of task 42?”</h3>
+          <p>Agents A and B each sign a fresh challenge from the other organisation. Both check the <span class="scheme-name">digital</span> signatures against trusted keys. A’s signed request includes B’s challenge, the task number and the action “View”.</p>
+        </div>
+        <div class="explanation" id="ssr-case-imposter">
+          <p class="research-label">02 &nbsp;·&nbsp; Impersonation</p>
+          <h3>Agent C claims to be Agent A</h3>
+          <p>If B trusted the sender’s name, C could see the task status. C copies A’s name but cannot provide A’s <span class="scheme-name">digital</span> signature for this new request. B rejects it and shares nothing.</p>
+        </div>
+        <div class="explanation" id="ssr-case-replay">
+          <p class="research-label">03 &nbsp;·&nbsp; Replay attack</p>
+          <h3>C reuses a genuine signed request</h3>
+          <p>The old <span class="scheme-name">digital</span> signature is valid. Without a freshness check, B could accept the same request again. B sees that the signed challenge belongs to an earlier exchange and rejects the replay.</p>
+        </div>
+        <div class="explanation" id="ssr-case-tamper">
+          <p class="research-label">04 &nbsp;·&nbsp; Message tampering</p>
+          <h3>C changes “View” to “Cancel”</h3>
+          <p>C tries to turn a status check into a cancellation. A’s <span class="scheme-name">digital</span> signature covers the original action and task number. The signature does not match the altered message, so B leaves task 42 unchanged.</p>
+        </div>
+        <div class="explanation" id="ssr-case-access">
+          <p class="research-label">05 &nbsp;·&nbsp; Access control</p>
+          <h3>What if C takes control of A?</h3>
+          <p>C now sends a validly signed cancellation through A. B recognises A, then checks its permissions. A can view task 42. Only the task owner can cancel it, so B refuses.</p>
+        </div>
+        <div class="explanation" id="ssr-case-safe">
+          <p class="research-label">06 &nbsp;·&nbsp; Authorised response</p>
+          <h3>“Task 42 is in progress.”</h3>
+          <p>For the genuine status request, B checks A’s identity, the signed message, its freshness and A’s permission to view task 42. B returns only the status over a protected channel.</p>
+        </div>
+      </div>
+    </div>
+    <div class="a2a-controls" hidden>
+      <div role="group" aria-label="A2A security steps" class="steps">
+        <button type="button" aria-controls="ssr-case-verify" aria-pressed="true"><span>1</span> Identity</button>
+        <button type="button" aria-controls="ssr-case-imposter" aria-pressed="false"><span>2</span> Impersonation</button>
+        <button type="button" aria-controls="ssr-case-replay" aria-pressed="false"><span>3</span> Replay</button>
+        <button type="button" aria-controls="ssr-case-tamper" aria-pressed="false"><span>4</span> Tampering</button>
+        <button type="button" aria-controls="ssr-case-access" aria-pressed="false"><span>5</span> Access</button>
+        <button type="button" aria-controls="ssr-case-safe" aria-pressed="false"><span>6</span> Reply</button>
+      </div>
+      <label class="auto-option">
+        <input type="checkbox" role="switch" aria-label="Auto-advance A2A security" checked>
+        <span>Auto-advance</span>
+      </label>
+      <span class="visually-hidden step-status" role="status" aria-atomic="true"></span>
+    </div>
+    <figcaption><div class="comparison">
+      <p class="classical"><strong>Classical · Ed25519</strong> helps B verify A’s request today. A sufficiently powerful future quantum computer could allow C to forge a classical signature and pose as A.</p>
+      <p class="quantum"><strong>Post-quantum · ML-DSA</strong> is a signature standard designed to resist that future threat. Both organisations must support it to authenticate each other this way.</p>
+    </div>
+    <p class="conclusion"><strong>In both settings,</strong> B needs a fresh challenge to detect replays and an access rule to stop unauthorised actions. Even a genuine signature cannot grant extra permissions.</p></figcaption>
+  </figure>
+</section>
+
 <section class="worked-example" id="example" aria-labelledby="ssr-case-title-1" data-era="classical">
   <div class="example-heading">
-    <p class="research-label">Illustrative example 1 · <span class="phrase">Differential privacy</span></p>
+    <p class="research-label">Illustrative example 2 · <span class="phrase">Differential privacy</span></p>
     <div class="example-title-row">
       <h2 id="ssr-case-title-1">Can a headcount reveal who is free?</h2>
       
@@ -1419,194 +1607,6 @@ html{scroll-padding-top:88px}
       <p>For any possible result, its probability with Sam included is at most e<sup>0.5</sup> (about 1.65) times its probability without Sam, and vice versa. This limits how much the result can reveal about Sam. The two exact counts above illustrate the risk. B never sends them in the private exchange.</p>
       <a href="https://csrc.nist.gov/pubs/sp/800/226/final">Evaluating differential privacy · NIST SP 800-226 ↗</a>
     </details></figcaption>
-  </figure>
-</section>
-
-<section class="worked-example" id="example-2" aria-labelledby="ssr-case-title-2" data-era="classical">
-  <div class="example-heading">
-    <p class="research-label">Illustrative example 2 · <span class="phrase">A2A security</span></p>
-    <div class="example-title-row">
-      <h2 id="ssr-case-title-2">Can Agent B tell A and C apart?</h2>
-      <div class="methods" role="group" aria-label="Compare authentication methods" hidden>
-          <button type="button" aria-pressed="true" data-mode="classical">Classical</button>
-          <button type="button" aria-pressed="false" data-mode="quantum">Post-quantum</button>
-        </div>
-    </div>
-    <p class="context">Agent A can view a task shared by two organisations. Can Agent C impersonate A or change the request?</p>
-  </div>
-  <figure class="a2a-figure" aria-labelledby="ssr-case-title-2">
-    <div class="a2a-layout" data-stage="verify">
-      <div class="a2a-picture">
-        <svg class="agent-scene exchange" viewBox="0 0 800 402" aria-hidden="true" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round" fill="none">
-  <defs>
-    <g id="ssr-agent-c" style="--lights:#FFB49F">
-        <use href="#ssr-a2a-antenna"/>
-        <use href="#ssr-a2a-terminal"/>
-        <path d="M-61-36Q-64-77-3-79Q51-80 65-41L48-48Q7-61-34-46Z" fill="#485369" stroke="#273249" stroke-width="3"/>
-        <path d="m-14-67 15 3 17-4" stroke="#FF9078" stroke-width="4"/>
-        <path d="M-39-32q38-22 87-6l4 10-43 2-46-1Z" fill="#15273E"/>
-        <path d="m-25-34 26 11m18 0 26-11" stroke="#FF9E86" stroke-width="6"/>
-        <path d="M0-1h23" stroke="#102238" stroke-width="10"/>
-        <path d="M4 2Q12-4 19 2" stroke="#FFB49F" stroke-width="3"/>
-        <g fill="white" stroke="currentColor" stroke-width="3.5">
-          <rect x="-20" y="45" width="40" height="38" rx="7" fill="#FFF1E7"/>
-          <path d="M7 56a11 11 0 1 0 0 16" stroke-width="4"/>
-        </g>
-      </g>
-
-    <g id="ssr-refused">
-      <circle r="21" fill="#A33128" stroke="#FFF" stroke-width="3"/>
-      <path d="m-8-8 16 16m-16 0 16-16" stroke="#FFF" stroke-width="5"/>
-    </g>
-    <g id="ssr-deny-shield" stroke="#9D3025" stroke-width="3">
-      <path d="M0-51Q22-37 44-35V-8Q44 31 0 54Q-44 31-44-8V-35Q-22-37 0-51Z" fill="white"/>
-      <path d="M0-41Q17-30 35-27V-6Q35 25 0 44Q-35 25-35-6V-27Q-18-30 0-41Z" fill="#A33128"/>
-      <path d="m-13-16 26 26m-26 0 26-26" stroke="white" stroke-width="7"/>
-    </g>
-  </defs>
-  <use href="#ssr-partner-offices"/>
-  <g class="role-names">
-    <text x="139" y="351" fill="#722079">Agent A</text>
-    <text x="661" y="351" fill="#06615F">Agent B</text>
-    <text class="org" x="139" y="381" fill="#38435D">Organisation A</text>
-    <text class="org" x="661" y="381" fill="#38435D">Organisation B</text>
-  </g>
-  <g class="era-mark" transform="translate(400 357)">
-    <rect x="-102" y="-23" width="204" height="47" rx="23" fill="white" stroke="currentColor" stroke-width="2.4"/>
-    <use href="#ssr-proof-seal" transform="translate(-68 -3) scale(.72)"/>
-    <text class="signature-label" x="14" y="9" fill="currentColor">Ed25519</text>
-  </g>
-  <g class="scene verify">
-    <g stroke="currentColor" stroke-width="3.4">
-      <path id="ssr-proof-a" d="M226 125 Q400-18 574 125" stroke-dasharray="7 9"/>
-      <path d="m553 124 22 2-7-21" stroke-width="4.5"/>
-      <path id="ssr-proof-b" d="M574 177 Q400 307 226 177" stroke-dasharray="7 9"/>
-      <path d="m248 178-22-2 7 21" stroke-width="4.5"/>
-    </g>
-    <use href="#ssr-proof-seal" id="ssr-signed-a" transform="translate(400 54)" color="#972D9B"/>
-    <use href="#ssr-proof-seal" id="ssr-signed-b" transform="translate(400 242)" color="#087873"/>
-    <g transform="translate(400 148)">
-      <g class="orbit" stroke="currentColor" opacity=".68" stroke-width="2.5">
-        <ellipse rx="117" ry="36" transform="rotate(26)"/><ellipse rx="117" ry="36" transform="rotate(-26)"/>
-      </g>
-      <path d="M0-57Q23-42 51-38V-7Q51 36 0 60Q-51 36-51-7V-38Q-22-42 0-57Z" fill="#fff" stroke="currentColor" stroke-width="3.4"/>
-      <path d="M0-46Q21-34 41-30V-7Q41 29 0 49Q-41 29-41-7V-30Q-20-34 0-46Z" fill="currentColor"/>
-      <path id="ssr-verified-tick" d="m-21-1 15 16 29-33" stroke="white" stroke-width="8" pathLength="1"/>
-    </g>
-    <g id="ssr-both-checked">
-      <use href="#ssr-left-verified" x="207" y="100"/><use href="#ssr-left-verified" x="593" y="100"/>
-      <text x="400" y="304" fill="currentColor">Both verified</text>
-    </g>
-  </g>
-  <g class="adversary" color="#A33128">
-    <use href="#ssr-agent-c" transform="translate(379 78) scale(.57)"/>
-    <text x="510" y="57" fill="currentColor" class="c-label">Agent C</text>
-  </g>
-  <g class="interception" color="#A33128">
-    <path id="ssr-c-route" d="M393 150 Q419 184 457 199" stroke="currentColor" stroke-width="3.5" stroke-dasharray="6 8"/>
-    <g id="ssr-c-message" transform="translate(445 192)">
-      <use href="#ssr-a2a-letter"/>
-      <use class="old-seal" href="#ssr-proof-seal" color="#076357" x="28" y="15"/>
-    </g>
-    <use href="#ssr-deny-shield" id="ssr-blocked" x="531" y="198"/>
-  </g>
-  <g class="scene imposter" color="#992E25">
-    <path d="M201 23H314q13 0 13 13v34q0 13-13 13H205q-16 0-16-13V36q0-13 12-13Z" fill="#FFF7F2" stroke="currentColor" stroke-width="3"/>
-    <path d="m307 82 24 15-8-18" fill="#FFF7F2" stroke="currentColor" stroke-width="3"/>
-    <text x="258" y="64" fill="currentColor">“I’m A”</text>
-    <path d="M226 197H365" stroke="#8A298C" stroke-width="3.5" stroke-dasharray="6 8"/>
-    <text x="400" y="301" fill="currentColor" class="verdict">False identity</text>
-  </g>
-  <g class="scene replay" color="#992E25">
-    <g transform="translate(285 140)" stroke="currentColor" stroke-width="4">
-      <circle r="36" fill="#fff5ef" stroke-width="3"/>
-      <path d="M-21-9a23 23 0 1 1 2 22M-21-9l-3-14m3 14 13-5M0-13V0L11 6"/>
-    </g>
-    <text x="295" y="219" fill="currentColor">Old copy</text>
-    <text x="400" y="301" fill="currentColor" class="verdict">Replay rejected</text>
-  </g>
-  <g class="scene tamper" color="#992E25">
-    <path d="M228 180H385" stroke="#872484" stroke-width="3" stroke-dasharray="6 7"/>
-    <text x="285" y="158" fill="#7D247C">View</text>
-    <path d="m373 159-22 42h17l-6 31 33-48h-19l10-25Z" fill="currentColor" stroke="#FFF" stroke-width="3"/>
-    <text x="412" y="257" fill="currentColor">Cancel</text>
-    <text x="400" y="301" fill="currentColor" class="verdict">Change blocked</text>
-  </g>
-  <g class="scene access">
-    <path d="M323 77Q258 72 209 114m5-19-7 20 20-1" stroke="#9D3025" stroke-width="4" stroke-dasharray="7 6"/>
-    <use href="#ssr-left-verified" x="183" y="134"/>
-    <rect x="266" y="169" width="268" height="99" rx="13" fill="white" stroke="#30415C" stroke-width="3"/>
-    <path d="M277 218H523" stroke="#C7D3DF" stroke-width="2"/>
-    <g text-anchor="start"><text x="287" y="204" fill="#085B58">View</text><text x="287" y="254" fill="#963126">Cancel</text></g>
-    <use href="#ssr-left-verified" x="498" y="194"/>
-    <g id="ssr-denied"><use href="#ssr-refused" x="498" y="243"/><text x="400" y="306" fill="#963126">Cancel denied</text></g>
-  </g>
-  <g class="scene safe" color="#096962">
-    <use href="#ssr-left-verified" x="207" y="100"/><use href="#ssr-left-verified" x="593" y="100"/>
-    <rect x="266" y="53" width="268" height="117" rx="18" fill="white" stroke="currentColor" stroke-width="3"/>
-    <text x="400" y="98" fill="#233955">Task 42</text>
-    <text x="400" y="145" fill="currentColor" class="equation">In progress</text>
-    <path id="ssr-status-route" d="M567 192Q400 272 233 192" stroke="currentColor" stroke-width="3.4" stroke-dasharray="8 9"/>
-    <path d="m253 182-21 10 6 21" stroke="currentColor" stroke-width="4"/>
-    <g id="ssr-status-letter" transform="translate(400 232)"><use href="#ssr-a2a-letter"/><use href="#ssr-mini-lock" transform="translate(28 16) scale(.8)"/></g>
-    <text x="400" y="301" fill="currentColor">Status only</text>
-  </g>
-</svg>
-
-      </div>
-      <div class="a2a-story">
-        <div class="explanation" id="ssr-case-verify">
-          <p class="research-label">01 &nbsp;·&nbsp; Mutual authentication</p>
-          <h3>“What’s the status of task 42?”</h3>
-          <p>Agents A and B each sign a fresh challenge from the other organisation. Both check the <span class="scheme-name">digital</span> signatures against trusted keys. A’s signed request includes B’s challenge, the task number and the action “View”.</p>
-        </div>
-        <div class="explanation" id="ssr-case-imposter">
-          <p class="research-label">02 &nbsp;·&nbsp; Impersonation</p>
-          <h3>Agent C claims to be Agent A</h3>
-          <p>If B trusted the sender’s name, C could see the task status. C copies A’s name but cannot provide A’s <span class="scheme-name">digital</span> signature for this new request. B rejects it and shares nothing.</p>
-        </div>
-        <div class="explanation" id="ssr-case-replay">
-          <p class="research-label">03 &nbsp;·&nbsp; Replay attack</p>
-          <h3>C reuses a genuine signed request</h3>
-          <p>The old <span class="scheme-name">digital</span> signature is valid. Without a freshness check, B could accept the same request again. B sees that the signed challenge belongs to an earlier exchange and rejects the replay.</p>
-        </div>
-        <div class="explanation" id="ssr-case-tamper">
-          <p class="research-label">04 &nbsp;·&nbsp; Message tampering</p>
-          <h3>C changes “View” to “Cancel”</h3>
-          <p>C tries to turn a status check into a cancellation. A’s <span class="scheme-name">digital</span> signature covers the original action and task number. The signature does not match the altered message, so B leaves task 42 unchanged.</p>
-        </div>
-        <div class="explanation" id="ssr-case-access">
-          <p class="research-label">05 &nbsp;·&nbsp; Access control</p>
-          <h3>What if C takes control of A?</h3>
-          <p>C now sends a validly signed cancellation through A. B recognises A, then checks its permissions. A can view task 42. Only the task owner can cancel it, so B refuses.</p>
-        </div>
-        <div class="explanation" id="ssr-case-safe">
-          <p class="research-label">06 &nbsp;·&nbsp; Authorised response</p>
-          <h3>“Task 42 is in progress.”</h3>
-          <p>For the genuine status request, B checks A’s identity, the signed message, its freshness and A’s permission to view task 42. B returns only the status over a protected channel.</p>
-        </div>
-      </div>
-    </div>
-    <div class="a2a-controls" hidden>
-      <div role="group" aria-label="A2A security steps" class="steps">
-        <button type="button" aria-controls="ssr-case-verify" aria-pressed="true"><span>1</span> Identity</button>
-        <button type="button" aria-controls="ssr-case-imposter" aria-pressed="false"><span>2</span> Impersonation</button>
-        <button type="button" aria-controls="ssr-case-replay" aria-pressed="false"><span>3</span> Replay</button>
-        <button type="button" aria-controls="ssr-case-tamper" aria-pressed="false"><span>4</span> Tampering</button>
-        <button type="button" aria-controls="ssr-case-access" aria-pressed="false"><span>5</span> Access</button>
-        <button type="button" aria-controls="ssr-case-safe" aria-pressed="false"><span>6</span> Reply</button>
-      </div>
-      <label class="auto-option">
-        <input type="checkbox" role="switch" aria-label="Auto-advance A2A security" checked>
-        <span>Auto-advance</span>
-      </label>
-      <span class="visually-hidden step-status" role="status" aria-atomic="true"></span>
-    </div>
-    <figcaption><div class="comparison">
-      <p class="classical"><strong>Classical · Ed25519</strong> helps B verify A’s request today. A sufficiently powerful future quantum computer could allow C to forge a classical signature and pose as A.</p>
-      <p class="quantum"><strong>Post-quantum · ML-DSA</strong> is a signature standard designed to resist that future threat. Both organisations must support it to authenticate each other this way.</p>
-    </div>
-    <p class="conclusion"><strong>In both settings,</strong> B needs a fresh challenge to detect replays and an access rule to stop unauthorised actions. Even a genuine signature cannot grant extra permissions.</p></figcaption>
   </figure>
 </section>
 </section>
