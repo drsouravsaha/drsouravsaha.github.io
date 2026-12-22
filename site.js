@@ -210,24 +210,3 @@
  });
 })();
 
-/* Contact footer: slow stream of encrypted (hex) characters */
-(function(){
- if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- var c=document.querySelector('.cipher-band>canvas.cipher');if(!c)return;
- var x=c.getContext('2d'),W,H,r=window.devicePixelRatio||1,F=15,cols=[],on=true,last=0,G='0123456789ABCDEF';
- function size(){W=c.offsetWidth;H=c.offsetHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);
-  var n=Math.ceil(W/(F*(W<640?2.2:1.6)));cols=[];for(var i=0;i<n;i++)cols.push({y:Math.random()*H/F,s:.25+Math.random()*.55,a:.35+Math.random()*.65,p:Math.random()<.12})}
- size();addEventListener('resize',size);
- if('IntersectionObserver' in window)new IntersectionObserver(function(e){var was=on;on=e[0].isIntersecting;if(on&&!was)requestAnimationFrame(draw)}).observe(c);
- function draw(t){if(!on)return;requestAnimationFrame(draw);if(t-last<50)return;last=t;
-  x.fillStyle='rgba(18,22,28,.32)';x.fillRect(0,0,W,H);var amp=W<640?.55:.8;
-  x.font='500 '+F+'px "IBM Plex Mono", ui-monospace, monospace';x.textBaseline='top';
-  for(var i=0;i<cols.length;i++){var k=cols[i],cx=i*F*(W<640?2.2:1.6)+4,cy=k.y*F;
-   var ch=G[(Math.random()*16)|0]+(Math.random()<.5?G[(Math.random()*16)|0]:'');
-   var edge=Math.min(1,Math.abs(cx-W*.5)/(W*.5)*1.4+.25);
-   x.fillStyle=k.p?'rgba(218,120,222,'+(.5*k.a*edge*amp)+')':'rgba(140,230,220,'+(.36*k.a*edge*amp)+')';
-   x.fillText(ch,cx,cy);
-   k.y+=k.s;if(cy>H&&Math.random()>.975){k.y=-Math.random()*8;k.s=.25+Math.random()*.55;k.p=Math.random()<.12}}
- }
- requestAnimationFrame(draw);
-})();
