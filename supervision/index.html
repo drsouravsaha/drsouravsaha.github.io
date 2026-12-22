@@ -220,8 +220,8 @@ html{scroll-padding-top:88px}
 .join-net .jn-go{background:#FFFFFF;color:#0B5F63!important;padding:10px 16px;border-radius:9px;white-space:nowrap}
 .join-net .jn-text strong{color:#FFFFFF}
 .sup-hero{border-bottom:1px solid #DDDBD3}
-.sup-hero .cta-row a:first-child{background:#FFFFFF!important;color:#0B5F63!important}
-.sup-hero .cta-row a:last-child{border-color:rgba(255,255,255,.75)!important;color:#FFFFFF!important}
+
+
 @media (prefers-reduced-motion:reduce){.net-dot::after{animation:none}}
 /* netband:end */
 /* responsive:end */
@@ -330,9 +330,9 @@ html{scroll-padding-top:88px}
 <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #9FE0D6">PhD, postdoctoral and summer opportunities</p>
 <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 52px; line-height: 1.1; letter-spacing: -0.02em; max-width: 880px">Join my research group at Aston University</h1>
 <p style="margin: 0; font-size: 19px; color: #D4E8E5; max-width: 780px">I am building a supportive and ambitious research group working on the security of next-generation networks and autonomous AI systems. I welcome enquiries from prospective PhD and postdoctoral researchers from all backgrounds.</p>
-<div class="cta-row" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
-<a href="mailto:s.saha1@aston.ac.uk?subject=PhD%20enquiry%20%E2%80%93%20Cyber%20Security%2C%20Aston%20University" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; background: #0B5F63; color: #FFFFFF; font-weight: 600; font-size: 15px; text-decoration: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me about a PhD</a>
-<a href="mailto:s.saha1@aston.ac.uk?subject=Postdoctoral%20position%20enquiry%20%E2%80%93%20Cyber%20Security%2C%20Aston%20University" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #16181D; color: #16181D; font-weight: 600; font-size: 15px; text-decoration: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me about a postdoctoral position</a>
+<div class="cta-row hl-group" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; --hl-on: #FFFFFF; --hl-on-fg: #0B5F63; --hl-off-bg: transparent; --hl-off-fg: #FFFFFF; --hl-off-border: rgba(255,255,255,.75); --hl-shadow: rgba(0,0,0,.25)">
+<a href="mailto:s.saha1@aston.ac.uk?subject=PhD%20enquiry%20%E2%80%93%20Cyber%20Security%2C%20Aston%20University" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; border: 1.5px solid #FFFFFF; background: #FFFFFF; color: #0B5F63; font-weight: 600; font-size: 15px; text-decoration: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me about a PhD</a>
+<a href="mailto:s.saha1@aston.ac.uk?subject=Postdoctoral%20position%20enquiry%20%E2%80%93%20Cyber%20Security%2C%20Aston%20University" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; border: 1.5px solid rgba(255,255,255,.75); color: #FFFFFF; font-weight: 600; font-size: 15px; text-decoration: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me about a postdoctoral position</a>
 </div>
 </div>
 </section>
@@ -656,6 +656,18 @@ html{scroll-padding-top:88px}
 @media (prefers-reduced-motion:reduce){.cf-waves i{animation:none;opacity:.25;transform:scale(1.6)}.cf-waves i:nth-child(2){transform:scale(2.6);opacity:.15}.cf-waves i:nth-child(3){display:none}}
 /* contactfx:end */
 /* responsive:end */
+
+/* Button groups: the highlight follows the pointer (set colours with --hl-* on the group) */
+.hl-group>a{transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+@media (hover:hover){
+.hl-group:has(>a:hover)>a:not(:hover){background:var(--hl-off-bg) !important;color:var(--hl-off-fg) !important;border-color:var(--hl-off-border) !important;box-shadow:none}
+.hl-group:has(>a:hover)>a:not(:hover) svg{stroke:var(--hl-off-icon,currentColor)}
+.hl-group>a:hover{background:var(--hl-on) !important;color:var(--hl-on-fg) !important;border-color:var(--hl-on-border,var(--hl-on)) !important;transform:translateY(-2px);box-shadow:0 6px 14px var(--hl-shadow,rgba(11,95,99,.22))}
+.hl-group>a:hover svg{stroke:var(--hl-on-fg)}
+}
+.hl-group>a:focus-visible{background:var(--hl-on) !important;color:var(--hl-on-fg) !important;border-color:var(--hl-on-border,var(--hl-on)) !important}
+.hl-group>a:focus-visible svg{stroke:var(--hl-on-fg)}
+@media (prefers-reduced-motion:reduce){.hl-group>a{transition:none}.hl-group>a:hover{transform:none}}
 </style>
 </helmet>
 <footer id="contact" class="contact-fx" style="font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6; background: #12161C; color: #E8EAED">
@@ -671,7 +683,7 @@ html{scroll-padding-top:88px}
 <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 10px; font-size: 16px">
 <div style="color: #C4C8CF">Department of Software Engineering and Cybersecurity<br>Aston University, Aston Triangle<br>Birmingham B4 7ET, United Kingdom</div>
 <p style="margin: 8px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #A3A9B2">Find me on</p>
-<nav aria-label="Profiles" style="display: flex; flex-wrap: wrap; gap: 10px">
+<nav aria-label="Profiles" class="hl-group" style="display: flex; flex-wrap: wrap; gap: 10px; --hl-on: #0B5F63; --hl-on-border: #6FD0C8; --hl-on-fg: #FFFFFF; --hl-off-bg: transparent; --hl-off-fg: #FFFFFF; --hl-off-border: #3A414C; --hl-off-icon: #6FD0C8; --hl-shadow: rgba(111,208,200,.25)">
 <a href="https://scholar.google.com/citations?user=GR_YLTgAAAAJ&amp;hl=en" rel="me noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #3A414C; color: #FFFFFF; font-size: 15px; font-weight: 500; text-decoration: none" target="_blank"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6FD0C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg>Google Scholar</a>
 <a href="https://dblp.org/pid/90/5199-2.html" rel="me noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #3A414C; color: #FFFFFF; font-size: 15px; font-weight: 500; text-decoration: none" target="_blank"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6FD0C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg>DBLP</a>
 <a href="https://orcid.org/0000-0002-4869-6620" rel="me noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #3A414C; color: #FFFFFF; font-size: 15px; font-weight: 500; text-decoration: none" target="_blank"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6FD0C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M8 9v6M12 9h2a3 3 0 0 1 0 6h-2z"></path></svg>ORCID</a>
