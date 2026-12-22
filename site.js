@@ -24,6 +24,12 @@
   ].join('\n');
   var st = doc.createElement('style'); st.textContent = css; doc.head.appendChild(st);
 
+  var LANG = (document.documentElement.lang || 'en').slice(0, 2);
+  var TX = {
+    hi: { top: 'ऊपर जाएँ', copy: 'ईमेल कॉपी करें', copied: 'कॉपी हो गया ✓' },
+    bn: { top: 'উপরে যান', copy: 'ইমেল কপি করুন', copied: 'কপি হয়েছে ✓' },
+    ja: { top: 'ページの先頭へ', copy: 'メールアドレスをコピー', copied: 'コピーしました ✓' }
+  }[LANG] || { top: 'Back to top', copy: 'Copy email', copied: 'Copied ✓' };
   /* 1. Menu: close after choosing a page, or with the Escape key */
   var toggle = doc.querySelector('.nav-toggle');
   if (toggle) {
@@ -36,7 +42,7 @@
   /* 2. Back-to-top button on long pages */
   if (doc.body.scrollHeight > window.innerHeight * 2.5) {
     var top = doc.createElement('button');
-    top.className = 'to-top'; top.type = 'button'; top.setAttribute('aria-label', 'Back to top'); top.textContent = '↑';
+    top.className = 'to-top'; top.type = 'button'; top.setAttribute('aria-label', TX.top); top.textContent = '↑';
     top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); });
     doc.body.appendChild(top);
     var onScroll = function () { top.classList.toggle('show', window.scrollY > 900); };
@@ -48,12 +54,12 @@
   if (mail && navigator.clipboard) {
     var address = mail.getAttribute('href').replace('mailto:', '').split('?')[0];
     var btn = doc.createElement('button');
-    btn.type = 'button'; btn.className = 'copy-email'; btn.textContent = 'Copy email';
+    btn.type = 'button'; btn.className = 'copy-email'; btn.textContent = TX.copy;
     btn.setAttribute('aria-live', 'polite');
     btn.addEventListener('click', function () {
       navigator.clipboard.writeText(address).then(function () {
-        btn.textContent = 'Copied ✓';
-        setTimeout(function () { btn.textContent = 'Copy email'; }, 2000);
+        btn.textContent = TX.copied;
+        setTimeout(function () { btn.textContent = TX.copy; }, 2000);
       });
     });
     mail.insertAdjacentElement('afterend', btn);
