@@ -420,6 +420,20 @@ html{scroll-padding-top:88px}
 .explore-grid>a:active{background:#0B5F63 !important;color:#FFFFFF !important}
 .explore-grid>a:active span{color:#FFFFFF !important}
 @media (prefers-reduced-motion:reduce){.explore-grid>a,.explore-grid .ex-arr{transition:none}.explore-grid>a:hover{transform:none}.explore-grid>a:hover .ex-arr{transform:none}}
+/* join button */
+.join-net{transition:transform .3s cubic-bezier(.2,.7,.3,1),box-shadow .3s ease}
+.join-net .jn-go{position:relative;overflow:hidden;display:inline-flex;align-items:center;isolation:isolate;transition:transform .3s cubic-bezier(.2,.7,.3,1),box-shadow .3s ease}
+.join-net .jn-go::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;z-index:-1;background:linear-gradient(100deg,transparent,rgba(111,208,200,.45),transparent);transform:skewX(-20deg);transition:left .6s ease}
+.join-net .jn-arr{display:inline-block;margin-left:2px;transition:transform .3s cubic-bezier(.2,.7,.3,1)}
+@media (hover:hover){
+.join-net:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(6,41,44,.34)}
+.join-net:hover .jn-go{transform:translateY(-1px);box-shadow:0 8px 18px rgba(0,0,0,.22),0 0 0 3px rgba(111,208,200,.6)}
+.join-net:hover .jn-go::after{left:115%}
+.join-net:hover .jn-arr{transform:translateX(5px)}}
+.join-net:focus-visible{outline:3px solid #6FD0C8;outline-offset:4px}
+.join-net:focus-visible .jn-go{box-shadow:0 0 0 3px rgba(255,255,255,.45)}
+.join-net:active .jn-go{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.join-net,.join-net .jn-go,.join-net .jn-arr{transition:none}.join-net:hover,.join-net:hover .jn-go{transform:none}.join-net:hover .jn-arr{transform:none}.join-net .jn-go::after{display:none}}
 </style>
 <style>html[lang="hi"] body *{letter-spacing:normal !important;text-transform:none !important}html[lang="hi"] p{text-align:left !important}html[lang="hi"] [style*="font-size: 11px"],html[lang="hi"] [style*="font-size: 12px"],html[lang="hi"] .cf-label{font-size:12.5px !important}html[lang="ja"] [style*="text-wrap: balance"]{word-break:keep-all;overflow-wrap:anywhere}</style>
 </head>
@@ -600,7 +614,7 @@ html{scroll-padding-top:88px}
 <canvas class="net" data-gx="330px" data-gy=".5" data-gr="1.05" data-ga=".8" data-mx="10" data-my="40" data-mr="95" data-ma=".4" aria-hidden="true"></canvas><span class="net-glow" aria-hidden="true"></span>
 <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: #FFFFFF; background: #0B5F63; padding: 4px 10px; border-radius: 6px" class="jn-pill"><span class="net-dot"></span>मेरे शोध समूह से जुड़ें</span>
 <span style="flex: 1 1 420px; font-size: 16px">साइबर सुरक्षा में <strong style="font-weight: 600">पीएचडी</strong> और <strong style="font-weight: 600">पोस्टडॉक्टोरल शोध</strong> के इच्छुक अभ्यर्थियों की पूछताछ का स्वागत है।</span>
-<span class="jn-go" style="font-size: 15px; font-weight: 600; color: #0B5F63">और जानें →</span>
+<span class="jn-go" style="font-size: 15px; font-weight: 600; color: #0B5F63">और जानें <span class="jn-arr" aria-hidden="true">→</span></span>
 </a>
 </section>
 
