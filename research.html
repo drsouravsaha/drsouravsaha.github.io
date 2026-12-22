@@ -998,10 +998,10 @@ html{scroll-padding-top:88px}
 <section id="saha-research" class="research-page" aria-labelledby="ssr-research-title">
 <section class="research-intro">
   <div class="research-introduction">
-    <p class="research-label">Illustrated examples</p>
+    <p class="research-label">Illustrative examples</p>
     <h2 id="ssr-research-title">How can AI agents trust each other?</h2>
     <p>Two AI agents from different organisations need to work together. How can they verify who is asking, decide what to share and protect the people behind the data?</p>
-    <p>My research explores differential privacy and agent-to-agent (A2A) security in 5G and 6G networks. I study how agents authenticate each other and enforce access rules in classical and post-quantum settings.</p>
+    <p>My research explores agent-to-agent (A2A) security and differential privacy in 5G and 6G networks. I study how agents authenticate each other and enforce access rules in classical and post-quantum settings.</p>
     <div class="research-jumps">
       <a href="#example-2">1 · A2A security <span aria-hidden="true">↓</span></a>
       <a href="#example">2 · Differential privacy <span aria-hidden="true">↓</span></a>
@@ -1656,7 +1656,7 @@ html{scroll-padding-top:88px}
         <div class="explanation" id="ssr-case-estimate">
           <p class="research-label">04 &nbsp;·&nbsp; Harvest now, decrypt later</p>
           <h3>Agent C records the encrypted reply</h3>
-          <p>Agent B sends the estimate, <strong>about 24</strong>, to Agent A over an encrypted channel. Agent C saves a copy of the encrypted exchange. C cannot read it today. The goal is to decrypt it later.</p>
+          <p>Agent B sends the estimate, <strong>about 24</strong>, to Agent A over an encrypted channel. Agent C saves a copy of the encrypted exchange. C cannot read it today but plans to decrypt it later.</p>
         </div>
         <div class="explanation" id="ssr-case-future">
           <p class="research-label">05 &nbsp;·&nbsp; Future quantum threat</p>
@@ -1666,7 +1666,7 @@ html{scroll-padding-top:88px}
         <div class="explanation" id="ssr-case-protect">
           <p class="research-label">06 &nbsp;·&nbsp; Post-quantum protection</p>
           <h3>How can A and B protect the reply today?</h3>
-          <p>Before sending the estimate, the agents can use <strong>ML-KEM</strong> in an authenticated channel to establish a shared secret for encryption. This helps protect new exchanges against future quantum attacks. A later upgrade cannot protect copies C already saved.</p>
+          <p>Before sending the estimate, the agents can use <strong>ML-KEM</strong> in an authenticated channel to establish a shared secret for encryption. This helps protect new exchanges against future quantum attacks. A later upgrade cannot protect copies that C has already saved.</p>
         </div>
       </div>
     </div>
