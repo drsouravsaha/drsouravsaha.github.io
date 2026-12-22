@@ -405,6 +405,21 @@ html{scroll-padding-top:88px}
 .prof-chips a:focus-visible{background:#0B5F63 !important;color:#FFFFFF !important;border-color:#0B5F63 !important;outline:3px solid #0B5F63;outline-offset:3px}
 .prof-chips a:focus-visible svg{stroke:#FFFFFF}
 @media (prefers-reduced-motion:reduce){.prof-chips a{transition:none}.prof-chips a:hover{transform:none}}
+/* explore cards */
+.explore-grid>a{position:relative;transition:background-color .28s ease,color .28s ease,transform .28s cubic-bezier(.2,.7,.3,1),box-shadow .28s ease,opacity .28s ease}
+.explore-grid>a span{transition:color .28s ease}
+.explore-grid .ex-arr{display:inline-block;transition:transform .28s cubic-bezier(.2,.7,.3,1)}
+@media (hover:hover){
+.explore-grid:has(>a:hover)>a:not(:hover){opacity:.7}
+.explore-grid>a:hover{background:#0B5F63 !important;color:#FFFFFF !important;transform:translateY(-4px);box-shadow:0 12px 26px rgba(11,95,99,.24)}
+.explore-grid>a:hover span{color:#FFFFFF !important}
+.explore-grid>a:hover>span+span{color:#CDEDE9 !important}
+.explore-grid>a:hover .ex-arr{transform:translateX(6px)}}
+.explore-grid>a:focus-visible{outline:3px solid #6FD0C8;outline-offset:3px;background:#0B5F63 !important;color:#FFFFFF !important}
+.explore-grid>a:focus-visible span{color:#FFFFFF !important}
+.explore-grid>a:active{background:#0B5F63 !important;color:#FFFFFF !important}
+.explore-grid>a:active span{color:#FFFFFF !important}
+@media (prefers-reduced-motion:reduce){.explore-grid>a,.explore-grid .ex-arr{transition:none}.explore-grid>a:hover{transform:none}.explore-grid>a:hover .ex-arr{transform:none}}
 </style>
 <style>html[lang="bn"] body *{letter-spacing:normal !important;text-transform:none !important}html[lang="bn"] p{text-align:left !important}html[lang="bn"] [style*="font-size: 11px"],html[lang="bn"] [style*="font-size: 12px"],html[lang="bn"] .cf-label{font-size:12.5px !important}html[lang="ja"] [style*="text-wrap: balance"]{word-break:keep-all;overflow-wrap:anywhere}</style>
 </head>
@@ -678,25 +693,25 @@ html{scroll-padding-top:88px}
 
 <section aria-labelledby="explore" class="pt-tight" style="max-width: 1320px; margin: 0 auto; padding: 72px 32px 80px; display: flex; flex-direction: column; gap: 24px">
 <h2 id="explore" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 600">আরও দেখুন</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<div class="explore-grid" style="display: flex; flex-wrap: wrap; gap: 20px">
 <a href="/research/" style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 12px; background: #E3EEEC; color: #16181D; text-decoration: none">
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">গবেষণা →</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">গবেষণা <span class="ex-arr" aria-hidden="true">→</span></span>
 <span style="font-size: 15px; color: #2C3038">গবেষণার বিষয় ও বর্তমান প্রকল্প</span>
 </a>
 <a href="/supervision/" style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 12px; background: #E3EEEC; color: #16181D; text-decoration: none">
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">তত্ত্বাবধান →</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">তত্ত্বাবধান <span class="ex-arr" aria-hidden="true">→</span></span>
 <span style="font-size: 15px; color: #2C3038">পিএইচডি, পোস্টডক্টরাল ও গ্রীষ্মকালীন সুযোগ</span>
 </a>
 <a href="/teaching/" style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 12px; background: #E3EEEC; color: #16181D; text-decoration: none">
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">শিক্ষাদান →</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">শিক্ষাদান <span class="ex-arr" aria-hidden="true">→</span></span>
 <span style="font-size: 15px; color: #2C3038">মডিউল, হাতে-কলমে ল্যাব ও শিক্ষাদান পদ্ধতি</span>
 </a>
 <a href="/experience/" style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 12px; background: #E3EEEC; color: #16181D; text-decoration: none">
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">অভিজ্ঞতা →</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">অভিজ্ঞতা <span class="ex-arr" aria-hidden="true">→</span></span>
 <span style="font-family: Inter, sans-serif; font-size: 15px; color: #2C3038">একাডেমিক পদ, সেবা ও শিক্ষা</span>
 </a>
 <a href="/publications/" style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 12px; background: #E3EEEC; color: #16181D; text-decoration: none">
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">প্রকাশনা →</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">প্রকাশনা <span class="ex-arr" aria-hidden="true">→</span></span>
 <span style="font-size: 15px; color: #2C3038">সব গবেষণাপত্র, প্রতিটির লিংকসহ</span>
 </a>
 </div>
