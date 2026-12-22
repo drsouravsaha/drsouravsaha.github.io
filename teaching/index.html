@@ -254,33 +254,6 @@ html{scroll-padding-top:88px}
 #saha-teaching .links .primary:hover{background:#053f43}
 #saha-teaching .links .secondary:hover{text-decoration:underline}
 #saha-teaching .secondary span{font-size:20px;line-height:1}
-#saha-teaching .console{min-width:0;overflow:hidden;border-radius:15px;background:#121a21;color:#e9eff4;font:400 clamp(14px,1.13vw,16px)/1.62 var(--mono);box-shadow:0 13px 26px -11px #14262844,0 2px 4px #14262814}
-#saha-teaching .bar{display:flex;align-items:center;gap:18px;color:#d2dbe2;background:#222e37;padding:13px 22px;font-size:.91em}
-#saha-teaching .lights{display:flex;gap:7px}
-#saha-teaching .lights i{width:11px;height:11px;border-radius:50%;background:#fa7568}
-#saha-teaching .lights i:nth-child(2){background:#ffc55e}
-#saha-teaching .lights i:last-child{background:#59d695}
-#saha-teaching .log{padding:20px 27px 12px;overflow-wrap:anywhere}
-#saha-teaching .prompt{color:#82ebcc;font-weight:500}
-#saha-teaching .readout{color:#b6c4cf}
-#saha-teaching .events{margin:17px 0}
-#saha-teaching .events div, #saha-teaching .result{display:grid;grid-template-columns:8ch 1fr;gap:20px}
-#saha-teaching .time{color:#a7b8c9}
-#saha-teaching .warning{color:#ffad8f;font-weight:500}
-#saha-teaching .result{color:#e9eff4}
-#saha-teaching .result strong{color:#82ebcc;font-weight:500}
-#saha-teaching .run6 strong{color:#ffad8f}
-#saha-teaching .run7 strong{color:#a4cfff}
-#saha-teaching .recovered.meter i{width:100%}
-#saha-teaching .run2 .meter i{background:#ffad8f}
-#saha-teaching .countdown{display:none;float:right;align-items:center;gap:.6ch;color:#adc4d0;font-size:.86em;line-height:1.25;margin-top:.28em}
-#saha-teaching .countdown span{height:1.25em;overflow:hidden}
-#saha-teaching .countdown i{display:block;font-style:normal}
-#saha-teaching .download{white-space:nowrap}
-#saha-teaching .meter{display:inline-block;vertical-align:.08em;width:6.7ch;height:.48em;border-radius:2px;background:#485964;overflow:hidden}
-#saha-teaching .meter i{display:block;width:68%;height:100%;background:#82ebcc;transform-origin:left}
-#saha-teaching .cursor{display:inline-block;width:.55em;height:1.07em;background:#8fe6d8;vertical-align:-.15em}
-#saha-teaching .console figcaption{font:400 14px/1.52 SSTInter,Inter,system-ui,sans-serif;color:#c3d0d7;padding:14px 27px 18px;border-top:1px solid #32414a;text-wrap:pretty}
 #saha-teaching .sectionhead{display:flex;align-items:center;gap:14px;justify-content:space-between}
 #saha-teaching .aston{width:125px;height:auto}
 #saha-teaching .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(15px,1.7vw,26px);margin-top:28px}
@@ -371,9 +344,8 @@ html{scroll-padding-top:88px}
 }
 @media(prefers-reduced-motion:reduce){
 #saha-teaching .pause, #saha-teaching .auto-note{display:none}
-#saha-teaching .still-note{display:inline}}
-@keyframes sstBlink{
-50%{opacity:0}}
+#saha-teaching .still-note{display:inline}
+}
 @keyframes sstFlow{
 to{stroke-dashoffset:-143}}
 @keyframes sstWave{
@@ -387,84 +359,6 @@ to{stroke-dashoffset:-143}}
 0%{opacity:0;transform:translateX(0)}
 10%,32%{opacity:1}
 47%,100%{opacity:0;transform:translateX(-80px)}}
-#saha-teaching .term-toggle{margin:-6px -5px -6px auto;width:30px;height:30px;color:#c4d5da;display:none;cursor:pointer;align-items:center;justify-content:center;border-radius:5px}
-#saha-teaching .term-toggle:hover{background:#31434f;color:white}
-#saha-teaching .term-toggle:focus-within{outline:2px solid #9fe4d2}
-#saha-teaching .term-toggle .playing, #saha-teaching .term-toggle:has(:checked) .pausing{display:none}
-#saha-teaching .term-toggle:has(:checked) .playing{display:block}
-#saha-teaching .command{white-space:nowrap;letter-spacing:normal;font-variant-ligatures:none}
-#saha-teaching .typed{display:inline-block;vertical-align:top;overflow:hidden}
-#saha-teaching .caret{display:none;width:.55em;height:1.06em;vertical-align:-.14em;margin-left:1px;background:#8fe6d8}
-@media screen and (prefers-reduced-motion:no-preference){
-#saha-teaching .term-toggle{display:flex}
-#saha-teaching .log{--period:16s}
-#saha-teaching .meter i{animation:sstDownload var(--period) ease-out infinite}
-#saha-teaching .typed{animation:sstTyping var(--period) linear infinite}
-#saha-teaching .caret{display:inline-block;animation:sstCaret var(--period) step-end infinite}
-#saha-teaching .cursor{animation:sstBlink 1.1s step-end infinite}
-#saha-teaching .run1{animation:sstRead var(--period) linear infinite}
-#saha-teaching .run2{animation:sstFile var(--period) linear infinite}
-#saha-teaching .run3{animation:sstReset var(--period) linear infinite}
-#saha-teaching .run4{animation:sstServer var(--period) linear infinite}
-#saha-teaching .run5{animation:sstFlag var(--period) linear infinite}
-#saha-teaching .run6{animation:sstVerdict var(--period) linear infinite}
-#saha-teaching .run7{animation:sstResume var(--period) linear infinite}
-#saha-teaching .recovered.meter i{animation:sstRestore var(--period) ease-in-out infinite}
-#saha-teaching .complete{animation:sstFull var(--period) linear infinite}
-#saha-teaching .run8{animation:sstVerified var(--period) linear infinite}
-#saha-teaching .run9{animation:sstReady var(--period) linear infinite}
-#saha-teaching .countdown{display:flex}
-#saha-teaching .countdown i{animation:sstCount var(--period) step-end infinite}
-#saha-teaching .console:has(.term-toggle :checked) .log *{animation-play-state:paused!important}
-}
-@keyframes sstTyping{
-0%,2%{width:0;animation-timing-function:steps(22,end)}
-20.75%,98%{width:22ch;opacity:1}
-100%{width:22ch;opacity:0}}
-@keyframes sstCaret{
-0%,100%{opacity:1}
-23%{opacity:0}}
-@keyframes sstRead{
-0%,23%,100%{opacity:0}
-24%,98%{opacity:1}}
-@keyframes sstFile{
-0%,29%,100%{opacity:0}
-30%,98%{opacity:1}}
-@keyframes sstDownload{
-0%,29%{transform:scaleX(0)}
-34.5%,100%{transform:scaleX(1)}}
-@keyframes sstReset{
-0%,35%,100%{opacity:0}
-36%,98%{opacity:1}}
-@keyframes sstServer{
-0%,41%,100%{opacity:0}
-42%,98%{opacity:1}}
-@keyframes sstFlag{
-0%,47%,100%{opacity:0}
-48.5%,98%{opacity:1}}
-@keyframes sstVerdict{
-0%,53%,100%{opacity:0}
-54%,98%{opacity:1}}
-@keyframes sstResume{
-0%,59%,100%{opacity:0}
-60%,98%{opacity:1}}
-@keyframes sstRestore{
-0%,60%{transform:scaleX(.68)}
-67%,100%{transform:scaleX(1)}}
-@keyframes sstFull{
-0%,66%{opacity:0}
-67%,100%{opacity:1}}
-@keyframes sstVerified{
-0%,71%,100%{opacity:0}
-72.5%,98%{opacity:1}}
-@keyframes sstReady{
-0%,75%,100%{opacity:0}
-76%,98%{opacity:1}}
-@keyframes sstCount{
-0%,75%{transform:translateY(0)}
-81.25%{transform:translateY(-25%)}
-87.5%{transform:translateY(-50%)}
-93.75%,100%{transform:translateY(-75%)}}
 @media(max-width:1120px){
 #saha-teaching .intro{gap:4%}
 #saha-teaching .links{gap:18px}
@@ -477,9 +371,6 @@ to{stroke-dashoffset:-143}}
 }
 @media(max-width:980px){
 #saha-teaching .intro{grid-template-columns:1fr 1.09fr;gap:24px}
-#saha-teaching .console{font-size:13px}
-#saha-teaching .log{padding:18px 19px 12px}
-#saha-teaching .console figcaption{padding:14px 19px}
 #saha-teaching h1{font-size:clamp(38px,4.8vw,46px)}
 #saha-teaching .opening{font-size:16px}
 #saha-teaching .course h3{min-height:0}
@@ -493,9 +384,6 @@ to{stroke-dashoffset:-143}}
 @media(max-width:840px){
 #saha-teaching .intro{grid-template-columns:1fr;gap:26px;padding-block:37px}
 #saha-teaching h1 br{display:none}
-#saha-teaching .console{font-size:15px}
-#saha-teaching .log{padding:20px 24px 13px}
-#saha-teaching .console figcaption{padding:14px 24px}
 #saha-teaching .lesson{grid-template-columns:1fr}
 #saha-teaching .pause{font-size:13px;flex:none}
 #saha-teaching .row{grid-template-columns:19px 80px auto;gap:10px}
@@ -527,34 +415,20 @@ to{stroke-dashoffset:-143}}
 #saha-teaching h1 br{display:block}
 #saha-teaching .intro{padding-block:30px;gap:24px}
 #saha-teaching .links{gap:18px}
-#saha-teaching .console{font-size:clamp(12px,3.36vw,15px);border-radius:11px}
-#saha-teaching .bar{padding:12px 16px;gap:10px;font-size:12px}
-#saha-teaching .lights{gap:5px}
-#saha-teaching .lights i{width:9px;height:9px}
-#saha-teaching .log{padding:17px 16px 10px}
-#saha-teaching .console figcaption{padding:12px 16px 15px;font-size:13px}
-#saha-teaching .events{margin:14px 0}
-#saha-teaching .events div, #saha-teaching .result{gap:13px}
 #saha-teaching .choice{font-size:13px}
 }
 @media(max-width:379px){
-#saha-teaching .bar{gap:8px}
-#saha-teaching .term-toggle{width:25px}
 #saha-teaching .links .primary{padding-inline:12px}
 #saha-teaching .links a{font-size:13px;gap:6px}
 #saha-teaching .links{gap:13px}
 #saha-teaching .aston{width:72px}
 #saha-teaching h2{font-size:27px}
 #saha-teaching .choice{font-size:12px}
-#saha-teaching .log{padding-inline:12px}
-#saha-teaching .events div, #saha-teaching .result{gap:8px}
-#saha-teaching .time{flex:none}
 }
 @media print{
 #saha-teaching .view{display:block!important}
 #saha-teaching .links, #saha-teaching .pause, #saha-teaching .choice{display:none}
 #saha-teaching .scene, #saha-teaching .module, #saha-teaching .row{break-inside:avoid}
-#saha-teaching .console{print-color-adjust:exact}
 }
 @media screen and (prefers-reduced-motion:no-preference){
 #saha-teaching .beacon{transform-origin:168px 75px;animation:sstRipple 5.6s ease-out infinite}
@@ -611,8 +485,150 @@ to{stroke-dashoffset:-143}}
 #saha-teaching:has(#sst-still:checked) :is(.lesson,.lesson *,.art *){animation-play-state:paused!important}
 /* site fit */
 #saha-teaching .eyebrow,#saha-teaching .sectionhead .small{font-size:17px}
-@media (max-width:379px){#saha-teaching .eyebrow,#saha-teaching .sectionhead .small{font-size:15px}}
+@media (max-width:379px){
+#saha-teaching .eyebrow,#saha-teaching .sectionhead .small{font-size:15px}
+}
 
+
+/* hero terminal: verify the update */
+#verify-update-demo{--ink:#16181d;--green:#0b5f63;--line:#d9dcd7;--headline:'VUDGrotesk','Space Grotesk',sans-serif;--text:#343e45;--mono:'VUDMono','IBM Plex Mono',monospace;color:var(--ink);background:#f6f5f1;font:400 17px/1.6 VUDInter,Inter,system-ui,sans-serif;isolation:isolate}
+#verify-update-demo *{box-sizing:border-box}
+#verify-update-demo :where(p,h1,h2,h3,figure,fieldset,legend){padding:0;border:0;margin:0}
+#verify-update-demo :where(a,input):focus-visible{outline:3px solid #20777b;outline-offset:4px}
+#verify-update-demo :is(.icons,.only,.choose){position:absolute;clip-path:inset(50%);overflow:hidden;height:1px;width:1px}
+#verify-update-demo .console{min-width:0;overflow:hidden;border-radius:15px;background:#121a21;color:#e9eff4;font:400 clamp(14px,1.13vw,16px)/1.62 var(--mono);box-shadow:0 13px 26px -11px #14262844,0 2px 4px #14262814}
+#verify-update-demo .bar{display:flex;align-items:center;gap:18px;color:#d2dbe2;background:#222e37;padding:13px 22px;font-size:.91em}
+#verify-update-demo .lights{display:flex;gap:7px}
+#verify-update-demo .lights i{width:11px;height:11px;border-radius:50%;background:#fa7568}
+#verify-update-demo .lights i:nth-child(2){background:#ffc55e}
+#verify-update-demo .lights i:last-child{background:#59d695}
+#verify-update-demo .log{padding:20px 27px 12px;overflow-wrap:anywhere}
+#verify-update-demo .prompt{color:#82ebcc;font-weight:500}
+#verify-update-demo .readout{color:#b6c4cf}
+#verify-update-demo .sample{margin:14px 0}
+#verify-update-demo .origin{color:#eef4fa;font-weight:500}
+#verify-update-demo .origin span{color:#a4cfff;margin-right:1ch}
+#verify-update-demo .verdict strong{display:inline-block;width:11.5ch;font-weight:500}
+#verify-update-demo .rejected strong{color:#ffad8f}
+#verify-update-demo .accepted strong, #verify-update-demo .decision{color:#82ebcc}
+#verify-update-demo .download{display:flex;gap:1.6ch;align-items:center;color:#c6d4df}
+#verify-update-demo .meter{display:block;width:min(22ch,42%);height:.48em;border-radius:3px;background:#41525d;overflow:hidden}
+#verify-update-demo .meter i{display:block;width:100%;height:100%;background:#94c9ef;transform-origin:left}
+#verify-update-demo .countdown{display:none;float:right;align-items:center;gap:.6ch;color:#adc4d0;font-size:.86em;line-height:1.25;margin-top:.28em}
+#verify-update-demo .countdown span{height:1.25em;overflow:hidden}
+#verify-update-demo .countdown i{display:block;font-style:normal}
+#verify-update-demo .cursor{display:inline-block;width:.55em;height:1.07em;background:#8fe6d8;vertical-align:-.15em}
+#verify-update-demo .console figcaption{font:400 14px/1.52 VUDInter,Inter,system-ui,sans-serif;color:#c3d0d7;padding:14px 27px 18px;border-top:1px solid #32414a;text-wrap:pretty}
+@keyframes vudBlink{
+50%{opacity:0}}
+#verify-update-demo .term-toggle{margin:-6px -5px -6px auto;width:30px;height:30px;color:#c4d5da;display:none;cursor:pointer;align-items:center;justify-content:center;border-radius:5px}
+#verify-update-demo .term-toggle:hover{background:#31434f;color:white}
+#verify-update-demo .term-toggle:focus-within{outline:2px solid #9fe4d2}
+#verify-update-demo .term-toggle .playing, #verify-update-demo .term-toggle:has(:checked) .pausing{display:none}
+#verify-update-demo .term-toggle:has(:checked) .playing{display:block}
+#verify-update-demo .command{white-space:nowrap;letter-spacing:normal;font-variant-ligatures:none}
+#verify-update-demo .typed{display:inline-block;vertical-align:top;overflow:hidden}
+#verify-update-demo .caret{display:none;width:.55em;height:1.06em;vertical-align:-.14em;margin-left:1px;background:#8fe6d8}
+@media screen and (prefers-reduced-motion:no-preference){
+#verify-update-demo .term-toggle{display:flex}
+#verify-update-demo .log{--period:16s}
+#verify-update-demo .run3 .meter i{animation:vudDownload var(--period) ease-in-out infinite}
+#verify-update-demo .run6 .meter i{animation:vudFetch var(--period) ease-in-out infinite}
+#verify-update-demo .run3 .percent{animation:vudFirstDone var(--period) linear infinite}
+#verify-update-demo .run6 .percent{animation:vudSecondDone var(--period) linear infinite}
+#verify-update-demo .typed{animation:vudTyping var(--period) linear infinite}
+#verify-update-demo .caret{display:inline-block;animation:vudCaret var(--period) step-end infinite}
+#verify-update-demo .cursor{animation:vudBlink 1.1s step-end infinite}
+#verify-update-demo .run1{animation:vudRead var(--period) linear infinite}
+#verify-update-demo .run2{animation:vudEmail var(--period) linear infinite}
+#verify-update-demo .run3{animation:vudFirstFile var(--period) linear infinite}
+#verify-update-demo .run4{animation:vudBlocked var(--period) linear infinite}
+#verify-update-demo .run5{animation:vudOfficial var(--period) linear infinite}
+#verify-update-demo .run6{animation:vudSecondFile var(--period) linear infinite}
+#verify-update-demo .run7{animation:vudVerified var(--period) linear infinite}
+#verify-update-demo .run8{animation:vudDecision var(--period) linear infinite}
+#verify-update-demo .run9{animation:vudReady var(--period) linear infinite}
+#verify-update-demo .countdown{display:flex}
+#verify-update-demo .countdown i{animation:vudCount var(--period) step-end infinite}
+#verify-update-demo .console:has(.term-toggle :checked) .log *{animation-play-state:paused!important}
+}
+@keyframes vudTyping{
+0%,2%{width:0;animation-timing-function:steps(23,end)}
+21.60227%,98%{width:23ch;opacity:1}
+100%{width:23ch;opacity:0}}
+@keyframes vudCaret{
+0%,100%{opacity:1}
+23.5%{opacity:0}}
+@keyframes vudRead{
+0%,24%,100%{opacity:0}
+25%,98%{opacity:1}}
+@keyframes vudEmail{
+0%,29%,100%{opacity:0}
+30%,98%{opacity:1}}
+@keyframes vudFirstFile{
+0%,32%,100%{opacity:0}
+33%,98%{opacity:1}}
+@keyframes vudDownload{
+0%,33%{transform:scaleX(0)}
+39%,100%{transform:scaleX(1)}}
+@keyframes vudFirstDone{
+0%,38%{opacity:0}
+39%,100%{opacity:1}}
+@keyframes vudBlocked{
+0%,42%,100%{opacity:0}
+43%,98%{opacity:1}}
+@keyframes vudOfficial{
+0%,49%,100%{opacity:0}
+50%,98%{opacity:1}}
+@keyframes vudSecondFile{
+0%,52%,100%{opacity:0}
+53%,98%{opacity:1}}
+@keyframes vudFetch{
+0%,53%{transform:scaleX(0)}
+59%,100%{transform:scaleX(1)}}
+@keyframes vudSecondDone{
+0%,58%{opacity:0}
+59%,100%{opacity:1}}
+@keyframes vudVerified{
+0%,62%,100%{opacity:0}
+63%,98%{opacity:1}}
+@keyframes vudDecision{
+0%,69%,100%{opacity:0}
+70%,98%{opacity:1}}
+@keyframes vudReady{
+0%,75%,100%{opacity:0}
+76%,98%{opacity:1}}
+@keyframes vudCount{
+0%,75%{transform:translateY(0)}
+81.25%{transform:translateY(-25%)}
+87.5%{transform:translateY(-50%)}
+93.75%,100%{transform:translateY(-75%)}}
+@media(max-width:980px){
+#verify-update-demo .console{font-size:13px}
+#verify-update-demo .log{padding:18px 19px 12px}
+#verify-update-demo .console figcaption{padding:14px 19px}
+}
+@media(max-width:840px){
+#verify-update-demo .console{font-size:15px}
+#verify-update-demo .log{padding:20px 24px 13px}
+#verify-update-demo .console figcaption{padding:14px 24px}
+}
+@media(max-width:540px){
+#verify-update-demo .console{font-size:clamp(12px,3.36vw,15px);border-radius:11px}
+#verify-update-demo .bar{padding:12px 16px;gap:10px;font-size:12px}
+#verify-update-demo .lights{gap:5px}
+#verify-update-demo .lights i{width:9px;height:9px}
+#verify-update-demo .log{padding:17px 16px 10px}
+#verify-update-demo .console figcaption{padding:12px 16px 15px;font-size:13px}
+#verify-update-demo .sample{margin:12px 0}
+}
+@media(max-width:379px){
+#verify-update-demo .bar{gap:8px}
+#verify-update-demo .term-toggle{width:25px}
+#verify-update-demo .log{padding-inline:12px}
+#verify-update-demo .download{gap:1ch}
+}
+#verify-update-demo{max-width:660px;width:100%;margin-inline:auto;min-width:0;background:transparent}
 </style>
 </head>
 <body>
@@ -783,26 +799,30 @@ html{scroll-padding-top:88px}
  <h1 id="sst-title">How do I teach <br><em>cybersecurity?</em></h1>
  <p class="opening">Why did a connection drop? Can we trust this Wi-Fi network? In my labs, students use packet captures and server logs to test their explanations and improve their defences.</p>
  <div class="links"><a class="primary" href="#sst-labs"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></svg>Explore the labs</a><a class="secondary" href="#sst-modules">View modules <span aria-hidden="true">↓</span></a></div></div>
- <figure class="console" aria-label="Illustrative output from the Lab 7 TCP reset detector">
- <div class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>lab7 — detect the attack</span>
+ <div id="verify-update-demo">
+<figure class="console" aria-label="Security lab simulation comparing two copies of a software update">
+ <div class="bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>Security lab — <span style="white-space:nowrap">Verify the update</span></span>
   <label class="term-toggle" title="Pause or resume the terminal"><input type="checkbox" class="only" aria-label="Pause terminal animation"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path class="pausing" d="M4 3h3v10H4zm5 0h3v10H9z"/><path class="playing" d="M4 2l10 6-10 6z"/></svg></label>
  </div>
  <div class="log">
-  <div class="command"><span class="prompt">$</span> <span class="typed">python part3_detect.py</span><i class="caret" aria-hidden="true"></i></div>
-  <div class="readout run1">Checking captures and lab log …</div>
-  <div class="events">
-   <div class="run2"><span class="time">10:42:01</span><span class="download">lab-data.zip <span class="meter" aria-hidden="true"><i></i></span> 68%</span></div>
-   <div class="run3"><span class="time">10:42:03</span><span class="warning">Laptop received TCP reset</span></div>
-   <div class="run4"><span class="time">10:42:03</span><span>No reset in server trace</span></div>
-   <div class="run5"><span class="time">10:42:03</span><span>Simulator sent the reset</span></div>
+  <div class="command"><span class="prompt">$</span> <span class="typed">python verify_update.py</span><i class="caret" aria-hidden="true"></i></div>
+  <div class="readout run1">Using the publisher’s <span style="white-space:nowrap">trusted public key</span></div>
+  <div class="sample">
+   <div class="run2 origin"><span>01</span> Email attachment</div>
+   <div class="run3 download">update.zip <span class="meter" aria-hidden="true"><i></i></span> <span class="percent">100%</span></div>
+   <div class="run4 verdict rejected"><strong><span aria-hidden="true">✕</span> REJECTED</strong> Invalid signature</div>
   </div>
-  <div class="result run6"><strong>DETECTED</strong><span>Forged TCP reset</span></div>
-  <div class="result run7"><strong>RESUMED</strong><span class="download">lab-data.zip <span class="meter recovered" aria-hidden="true"><i></i></span> <span class="complete">100%</span></span></div>
-  <div class="result run8"><strong>VERIFIED</strong><span>File checksum matches</span></div>
+  <div class="sample">
+   <div class="run5 origin"><span>02</span> Publisher’s website</div>
+   <div class="run6 download">update.zip <span class="meter" aria-hidden="true"><i></i></span> <span class="percent">100%</span></div>
+   <div class="run7 verdict accepted"><strong><span aria-hidden="true">✓</span> VERIFIED</strong> Valid signature</div>
+  </div>
+  <div class="run8 decision"><span aria-hidden="true">→</span> Only copy 2 passes verification.</div>
   <div class="cursorline run9" aria-hidden="true"><span class="prompt">$</span> <i class="cursor"></i><span class="countdown">Replay in <span><i>4s<br>3s<br>2s<br>1s</i></span></span></div>
  </div>
- <figcaption>Lab 7 · Who stopped the download at 68%? Students compare both packet captures with the simulator’s log, then verify the recovered file.</figcaption>
+ <figcaption>Simulation · A valid signature shows that the file matches what the publisher signed. It cannot guarantee the software is safe to run.</figcaption>
 </figure>
+</div>
 
  </div>
  <section class="white" id="sst-modules" aria-labelledby="sst-courses">
