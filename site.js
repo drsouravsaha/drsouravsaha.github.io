@@ -35,6 +35,7 @@
     if (!window.matchMedia || !matchMedia('(pointer: coarse)').matches) return;
     Array.prototype.forEach.call(doc.querySelectorAll('a[href], button'), function (el) {
       if (el.dataset.tap) return;
+      if (el.closest('#saha-research')) return;
       var cs = getComputedStyle(el);
       if (cs.display === 'inline' && el.closest('p, li, dd, td')) return;
       if (cs.display === 'none' || cs.position === 'absolute' || cs.position === 'fixed') return;
@@ -238,4 +239,145 @@
  });
 })();
 
+/* Research page: illustrated examples (step-through animations) */
+(() => {
+  const root = document.getElementById('saha-research');
+  if (!root) return;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const ramp = (value, start, duration) => Math.max(0, Math.min(1, (value-start)/duration));
 
+  function initialise(section) {
+    const find = selector => section.querySelector(selector);
+    const layout = find('.a2a-layout');
+    const panels = [...section.querySelectorAll('.explanation')];
+    const steps = [...section.querySelectorAll('.steps button')];
+    const modes = [...section.querySelectorAll('.methods button')];
+    const auto = find('.auto-option input');
+    const live = find('.step-status');
+    const keys = panels.map(p => p.id.replace('ssr-case-', ''));
+    const durations = {ask:7,compare:9,noise:10,estimate:9,verify:11,imposter:9,replay:9,tamper:9,access:10,safe:9};
+    let index = 0, visible = false, frame = null, start = 0, elapsed = 0;
+    const key = () => keys[index];
+    const fade = (selector, value) => { find(selector).style.opacity = value; };
+    function travel(path, letter, fraction) {
+      const route = find(path);
+      const point = route.getPointAtLength(route.getTotalLength() * fraction);
+      find(letter).setAttribute('transform', 'translate(' + point.x + ' ' + point.y + ')');
+    }
+    function draw(t, still = false) {
+      steps[index].style.setProperty('--elapsed',t);
+      const x = still ? .5 : .14 + .72 * (1-Math.cos(Math.PI*ramp(t,.02,.61)))/2;
+      if (still) t=1;
+      switch (key()) {
+        case 'ask': travel('#ssr-outbound','#ssr-query-letter',x); break;
+        case 'compare': fade('#ssr-difference',ramp(t,.24,.1)); break;
+        case 'noise':
+          fade('#ssr-sampled-noise',ramp(t,.16,.1));
+          fade('#ssr-private-estimate',ramp(t,.39,.1));
+          break;
+        case 'estimate': travel('#ssr-inbound','#ssr-result-letter',x); break;
+        case 'verify':
+          travel('#ssr-proof-a','#ssr-signed-a',x);
+          travel('#ssr-proof-b','#ssr-signed-b',x);
+          find('#ssr-verified-tick').style.strokeDashoffset = 1-ramp(t,.31,.14);
+          fade('#ssr-both-checked',ramp(t,.48,.08));
+          break;
+        case 'imposter':
+        case 'replay':
+        case 'tamper':
+          travel('#ssr-c-route','#ssr-c-message',.83*ramp(t,.04,.34));
+          fade('#ssr-blocked',ramp(t,.35,.08));
+          fade('.'+key()+' .verdict',ramp(t,.41,.1));
+          break;
+        case 'access': fade('#ssr-denied',ramp(t,.22,.09)); break;
+        case 'safe': travel('#ssr-status-route','#ssr-status-letter',x); break;
+      }
+    }
+    function select(n, announce = false) {
+      index = n;
+      elapsed = 0;
+      start = performance.now();
+      layout.dataset.stage = key();
+      panels.forEach((panel,i) => {
+        steps[i].setAttribute('aria-pressed', String(i===index));
+        panel.setAttribute('aria-hidden', String(i!==index));
+      });
+      draw(0,!auto.checked || motion.matches);
+      if (announce) live.textContent = panels[index].innerText;
+    }
+    function switchMode(mode, announce = false) {
+      section.dataset.era = mode;
+      modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+      const scheme = mode==='classical' ? 'Ed25519' : 'ML-DSA';
+      section.querySelectorAll('.signature-label, .scheme-name').forEach(label=>label.textContent=scheme);
+      if (announce) live.textContent = find('.comparison .'+mode).textContent;
+    }
+    function tick(now) {
+      const fraction = Math.max(0,now-start)/(1000*durations[key()]);
+      if (fraction>=1) {
+        const next = (index+1)%steps.length;
+        if (next===0 && modes.length) {
+          switchMode(section.dataset.era==='classical' ? 'quantum' : 'classical');
+        }
+        select(next);
+      } else draw(fraction,motion.matches);
+      frame = requestAnimationFrame(tick);
+    }
+    function update() {
+      const running = auto.checked && visible && !document.hidden;
+      find('.steps').classList.toggle('timed', auto.checked);
+      if (running && frame===null) {
+        start=performance.now()-elapsed;
+        frame=requestAnimationFrame(tick);
+      } else if (!running && frame!==null) {
+        cancelAnimationFrame(frame);
+        frame=null;
+        elapsed=Math.max(0,performance.now()-start);
+      }
+    }
+    steps.forEach((button,i)=>button.addEventListener('click',()=>{
+      auto.checked=false;
+      update();
+      select(i,true);
+    }));
+    modes.forEach(button=>button.addEventListener('click',()=>{
+      switchMode(button.dataset.mode,true);
+      select(index);
+    }));
+    motion.addEventListener('change',()=>{
+      if (motion.matches) {
+        auto.checked=false;
+        update();
+        select(index);
+      }
+    });
+    layout.classList.add('enhanced');
+    find('.a2a-controls').hidden=false;
+    if (modes.length) {
+      find('.methods').hidden=false;
+      switchMode('classical');
+    }
+    auto.checked=!motion.matches;
+    auto.addEventListener('change',update);
+    document.addEventListener('visibilitychange',update);
+    function followLink() {
+      if (location.hash==='#'+section.id) select(0);
+      else if (modes.length && ['#ssr-case-access','#ssr-case-tamper'].includes(location.hash)) {
+        select(keys.indexOf(location.hash.split('-').pop()));
+        section.scrollIntoView();
+      }
+    }
+    select(0);
+    followLink();
+    window.addEventListener('hashchange',followLink);
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries=>{
+        const entry = entries[entries.length-1];
+        visible=entry.isIntersecting && entry.intersectionRatio>=.35;
+        update();
+      },{threshold:[0,.35]});
+      observer.observe(layout);
+    } else {visible=true;update();}
+  }
+  root.querySelectorAll('.worked-example').forEach(initialise);
+})();
