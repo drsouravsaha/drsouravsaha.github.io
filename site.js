@@ -167,11 +167,22 @@
  document.querySelectorAll('.net-band>canvas.net').forEach(function(c){
   var x=c.getContext('2d'),P=[],W,H,r=window.devicePixelRatio||1,on=true,ang=Math.random()*6,d=c.dataset;
   var gcx,gcy,gR,gA;
+  function union(sel){var R=null,band=c.parentNode;if(!sel)return null;band.querySelectorAll(sel).forEach(function(el){var rg=document.createRange();rg.selectNodeContents(el);var q=rg.getBoundingClientRect();if(!q.width)q=el.getBoundingClientRect();if(!q.width)return;
+    R=R?{l:Math.min(R.l,q.left),t:Math.min(R.t,q.top),r:Math.max(R.r,q.right),b:Math.max(R.b,q.bottom)}:{l:q.left,t:q.top,r:q.right,b:q.bottom}});return R}
+  function corner(){gcx=W-(+d.mx||40);gcy=+d.my||70;gR=+d.mr||105;gA=+d.ma||.45}
   function size(){W=c.offsetWidth;H=c.offsetHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);
-   if(W<640){gcx=W-(+d.mx||40);gcy=+d.my||70;gR=+d.mr||105;gA=+d.ma||.45}
-   else{gcx=d.gx?(d.gx.slice(-2)==='px'?W-parseFloat(d.gx):W*parseFloat(d.gx)):W*.78;gcy=H*(parseFloat(d.gy)||.5);
-        gR=Math.min(H*(parseFloat(d.gr)||.42),W*.22,(+d.gmax||200));gA=parseFloat(d.ga)||.9}}
-  size();addEventListener('resize',size);
+   var B=c.getBoundingClientRect(),max=+d.gmax||200,ga0=parseFloat(d.ga)||.9;
+   if(W<640){corner();return}
+   if(d.avoid){var A=union(d.avoid);if(!A){corner();return}
+     var x0=A.r-B.left+28,fw=W-16-x0,R=Math.min(max,H*(parseFloat(d.gr)||.42),fw/2.6);
+     if(R<70){corner();return}gR=R;gcx=x0+fw/2;gcy=H*(parseFloat(d.gy)||.5);gA=ga0;return}
+   if(d.gap){var g=d.gap.split('|'),L=union(g[0]),Rr=union(g[1]),Bl=union(g[2]);if(!L||!Rr){corner();return}
+     var gx0=L.r-B.left+24,gx1=Rr.l-B.left-24,gy0=12,gy1=(Bl?Bl.t-B.top:H)-12,R2=Math.min(max,(gx1-gx0)/2.6,(gy1-gy0)/2.2);
+     if(R2<55){corner();return}gR=R2;gcx=(gx0+gx1)/2;gcy=(gy0+gy1)/2;gA=ga0;return}
+   if(W<1240){corner();return}
+   gcx=d.gx?(d.gx.slice(-2)==='px'?W-parseFloat(d.gx):W*parseFloat(d.gx)):W*.78;gcy=H*(parseFloat(d.gy)||.5);
+   gR=Math.min(H*(parseFloat(d.gr)||.42),W*.22,max);gA=ga0}
+  size();addEventListener('resize',size);addEventListener('load',size);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(size);
   var n=Math.round(Math.min(60,Math.max(16,W*H/8000)));
   for(var k=0;k<n;k++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5});
   if('IntersectionObserver' in window)new IntersectionObserver(function(e){var was=on;on=e[0].isIntersecting;if(on&&!was)requestAnimationFrame(draw)}).observe(c);
