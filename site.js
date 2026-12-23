@@ -11,11 +11,23 @@
     '.to-top:focus-visible,.copy-email:focus-visible,.pub-filter button:focus-visible,.pub-search:focus-visible{outline:2px solid #6FD0C8;outline-offset:2px}',
     '.copy-email{align-self:flex-start;margin:4px 0 0;vertical-align:middle;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #3A3F49;background:transparent;color:#E6E8EC;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}',
     '.copy-email:hover{border-color:#6FD0C8;color:#6FD0C8}',
-    '.pub-tools{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin:0 0 18px}',
-    '.pub-filter{display:flex;flex-wrap:wrap;gap:8px}',
-    '.pub-filter button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #DDDBD3;background:#fff;color:#16181D;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}',
-    '.pub-filter button[aria-pressed="true"]{background:#0B5F63;border-color:#0B5F63;color:#fff}',
-    '.pub-search{flex:1 1 260px;min-height:42px;padding:0 14px;border-radius:10px;border:1px solid #DDDBD3;background:#fff;font:16px Inter,system-ui,sans-serif;color:#16181D}',
+    '.pub-tools{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between;margin:0 0 22px;padding:12px;border:1px solid #DDDBD3;border-radius:16px;background:#F6F5F1}',
+    '.pub-filter{display:flex;flex-wrap:wrap;gap:6px;padding:4px;border-radius:999px;background:#ECEAE3}',
+    '.pub-filter button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:transparent;color:#2C3038;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;transition:background-color .18s ease,color .18s ease,box-shadow .18s ease}',
+    '.pub-filter button:hover{background:#FFFFFF;color:#0B5F63}',
+    '.pub-filter button .n{min-width:24px;height:22px;padding:0 7px;border-radius:999px;background:#FFFFFF;color:#0B5F63;font:600 12.5px/22px "IBM Plex Mono",monospace;text-align:center;transition:inherit}',
+    '.pub-filter button:hover .n{background:#E4F2ED}',
+    '.pub-filter button[aria-pressed="true"]{background:#0B5F63;color:#fff;box-shadow:0 4px 12px rgba(11,95,99,.25)}',
+    '.pub-filter button[aria-pressed="true"] .n{background:rgba(255,255,255,.2);color:#fff}',
+    '.pub-searchbox{position:relative;flex:1 1 300px;max-width:480px;display:flex;align-items:center}',
+    '.pub-searchbox svg{position:absolute;left:16px;width:18px;height:18px;stroke:#0B5F63;pointer-events:none}',
+    '.pub-search{width:100%;min-height:48px;padding:0 18px 0 46px;border-radius:999px;border:1px solid #CFCDC4;background:#fff;font:16px Inter,system-ui,sans-serif;color:#16181D;transition:border-color .18s ease,box-shadow .18s ease}',
+    '.pub-search::placeholder{color:#7A808A}',
+    '.pub-search:hover{border-color:#0B5F63}',
+    '.pub-tools .pub-search:focus{outline:none;border-color:#0B5F63;box-shadow:0 0 0 4px rgba(11,95,99,.16)}',
+    '@media (max-width:640px){.pub-tools{padding:10px}.pub-filter{width:100%;flex-wrap:nowrap;gap:4px}.pub-filter button{flex:1 1 auto;min-width:0;justify-content:center;gap:6px;padding:0 8px;font-size:14px}.pub-filter button .n{min-width:20px;padding:0 5px;font-size:11.5px}.pub-searchbox{max-width:none}}',
+    '@media (max-width:400px){.pub-filter button{gap:4px;padding:0 4px;font-size:13.5px}.pub-filter button .n{min-width:18px;padding:0 4px;font-size:11px}}',
+    '@media (max-width:374px){.pub-filter button{font-size:13px}.pub-filter button .n{display:none}}',
     '.pub-count{flex-basis:100%;font-size:14px;color:#4A4F5A}',
     '.pub-empty{padding:22px 0;color:#4A4F5A;border-top:1px solid #DDDBD3}',
     '.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}',
@@ -110,16 +122,18 @@
     var tools = doc.createElement('div'); tools.className = 'pub-tools';
     tools.innerHTML =
       '<div class="pub-filter" role="group" aria-label="Filter publications by type">' +
-      '<button type="button" data-t="" aria-pressed="true">All (' + items.length + ')</button>' +
-      '<button type="button" data-t="journal" aria-pressed="false">Journals (' + count('journal') + ')</button>' +
-      '<button type="button" data-t="conference" aria-pressed="false">Conferences (' + count('conference') + ')</button></div>' +
-      '<input class="pub-search" type="search" placeholder="Search titles, authors or venues" aria-label="Search publications">' +
+      '<button type="button" data-t="" aria-pressed="true">All <span class="n">' + items.length + '</span></button>' +
+      '<button type="button" data-t="journal" aria-pressed="false">Journals <span class="n">' + count('journal') + '</span></button>' +
+      '<button type="button" data-t="conference" aria-pressed="false">Conferences <span class="n">' + count('conference') + '</span></button></div>' +
+      '<label class="pub-searchbox"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>' +
+      '<input class="pub-search" type="search" placeholder="Search titles, authors or venues" aria-label="Search publications"></label>' +
       '<div class="pub-count" aria-live="polite"></div>';
     list.parentNode.insertBefore(tools, list);
     var empty = doc.createElement('div'); empty.className = 'pub-empty'; empty.hidden = true;
     empty.textContent = 'No publications match your search.';
     list.parentNode.insertBefore(empty, list.nextSibling);
     var type = '', input = tools.querySelector('.pub-search'), out = tools.querySelector('.pub-count');
+    if (window.matchMedia && matchMedia('(max-width: 420px)').matches) input.placeholder = 'Search publications';
     var apply = function () {
       var q = norm(input.value).trim(), shown = 0, lastYear = null;
       items.forEach(function (li) {
@@ -142,6 +156,41 @@
       });
     });
     input.addEventListener('input', apply);
+  }
+
+  /* 4b. Teaching labs: play Wi-Fi security, then Network security, then Cryptography, in turn */
+  var labs = doc.getElementById('sst-labs');
+  if (labs && !reduceMotion && 'IntersectionObserver' in window) {
+    var order = ['sst-pick1', 'sst-pick0', 'sst-pick2'].map(function (id) { return doc.getElementById(id); }).filter(Boolean);
+    var still = doc.getElementById('sst-still');
+    var CYCLE = 18000, timer = null, startedAt = 0, left = CYCLE, user = false, seen = false;
+    var current = function () { for (var i = 0; i < order.length; i++) if (order[i].checked) return i; return 0; };
+    var restart = function (r) {
+      var v = doc.getElementById(r.getAttribute('aria-controls')); if (!v) return;
+      var first = v.querySelector('.row input[type="radio"]'); if (first) first.checked = true;
+      var l = v.querySelector('.lesson');
+      if (l) { l.style.animationName = 'none'; void l.offsetWidth; l.style.animationName = ''; }
+      left = CYCLE;
+    };
+    var halt = function () { if (timer) { clearTimeout(timer); timer = null; left = Math.max(0, left - (Date.now() - startedAt)); } };
+    var run = function () {
+      if (timer || user || !seen || (still && still.checked)) return;
+      startedAt = Date.now();
+      timer = setTimeout(function () {
+        timer = null;
+        var next = order[(current() + 1) % order.length];
+        next.checked = true; restart(next); run();
+      }, left);
+    };
+    new IntersectionObserver(function (es) {
+      var on = es[0].isIntersecting;
+      if (on && !seen) { seen = true; restart(order[current()]); run(); }
+      else if (!on && seen) { halt(); seen = false; }
+    }, { rootMargin: '-20% 0px -20% 0px' }).observe(labs.querySelector('.lessons') || labs);
+    labs.addEventListener('change', function (e) {
+      if (e.target === still) { if (still.checked) halt(); else run(); return; }
+      user = true; halt();
+    });
   }
 
   if (reduceMotion || !('IntersectionObserver' in window)) return;
