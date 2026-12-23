@@ -1712,13 +1712,13 @@ html{scroll-padding-top:88px}
       <summary>Why does adding noise protect Sam?</summary>
       <p>Adding or removing one person can change this count by at most one. In this illustration, B samples integer noise from a discrete Laplace distribution calibrated to that sensitivity and a privacy budget of ε = 0.5 for one release. The noise can be positive, negative or zero. Each fresh release spends more of B’s overall privacy budget (two releases at ε = 0.5 use ε = 1), which limits averaging attacks that repeat the same question.</p>
       <p>For any possible result, its probability with Sam included is at most e<sup>0.5</sup> (about 1.65) times its probability without Sam, and vice versa. This limits how much the result can reveal about Sam. The two exact counts above illustrate the risk. B never sends them in the private exchange.</p>
-      <a href="https://csrc.nist.gov/pubs/sp/800/226/final" rel="noopener" target="_blank">Evaluating differential privacy · NIST SP 800-226 ↗</a>
+      <a href="https://csrc.nist.gov/pubs/sp/800/226/final" rel="noopener" target="_blank">Evaluating differential privacy · NIST SP <span style="white-space: nowrap">800-226<svg class="ext-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block; width: 0.78em; height: 0.78em; margin-left: 0.28em; vertical-align: -0.04em; flex: none"><path d="M7 17 17 7"></path><path d="M9 7h8v8"></path></svg></span></a>
     </details>
     <details>
       <summary>Why protect today’s messages against a future threat?</summary>
       <p>Agent C can save encrypted traffic for years. If a future quantum computer puts the original key exchange at risk, switching to a new one then will be too late for that recording.</p>
       <p>ML-KEM is a standardised way to establish a shared secret. A secure protocol uses that secret to derive encryption keys and separately verifies the agents’ identities. Differential privacy still matters because the intended recipient can read the result.</p>
-      <a href="https://csrc.nist.gov/pubs/fips/203/final" rel="noopener" target="_blank">ML-KEM standard · NIST FIPS 203 ↗</a>
+      <a href="https://csrc.nist.gov/pubs/fips/203/final" rel="noopener" target="_blank">ML-KEM standard · NIST FIPS <span style="white-space: nowrap">203<svg class="ext-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block; width: 0.78em; height: 0.78em; margin-left: 0.28em; vertical-align: -0.04em; flex: none"><path d="M7 17 17 7"></path><path d="M9 7h8v8"></path></svg></span></a>
     </details></figcaption>
   </figure>
 </section>
